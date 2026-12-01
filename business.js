@@ -260,7 +260,9 @@
     // zagros, realty, villa, offplan. /business keeps talk, villa, offplan, realty.
     if (REAL_ESTATE) { first.setAttribute('data-set', 'zagros'); first.parentNode.insertBefore(first, second); }
     // Then, with a picture of the grid and a red line across the top row: «الفيديو هذا خلّيه جنب الفيديو اللي سويناه الأخير، خليهم في زوج في القائمة في الفوق»:
-    // the top row (2 players a row) is zagros + realty, then villa + offplan. That is the order above, so no swap.
+    // the video he pointed at («1,250,000», the Sudanese presenter) is the set «offplan»; the English-speaking man is the set «realty»
+    // (I had the two names mixed up twice). On /real-estate the two swap places: zagros + offplan on top, then villa + realty.
+    if (REAL_ESTATE) { second.parentNode.insertBefore(fourth, second); second.parentNode.appendChild(second); }
     first.parentNode.classList.add('has-4');
 
     var players = [];
