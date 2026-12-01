@@ -239,10 +239,12 @@
     var MODES = ['before', 'after', 'together'];
     // Raise this number whenever a video or sound file is replaced under the same name, so no browser
     // mixes pieces of the old file it kept with the new one (that leaves the player loading forever)
-    var V = '?v=3';
+    var V = '?v=4';
 
     var second = first.cloneNode(true);
-    second.setAttribute('data-set', 'realty');
+    // 2026-12-01, his words «حطّه في مكان الفيديو الخاص فيّ… شيله من الreal estate بس لا تشيله من الbusiness… يبيّن أول ما يدخل الزائر»:
+    // on /real-estate the Zagros Towers reel takes the place of «realty» and leads the page; /business keeps «realty» as before
+    second.setAttribute('data-set', REAL_ESTATE ? 'zagros' : 'realty');
     // Each page leads with its own video
     if (REAL_ESTATE) first.parentNode.insertBefore(second, first); else first.parentNode.appendChild(second);
     // 2026-11-25, his words: «حطهم في الأعمال وفي العقار»: the villa tour is the third set on both pages, right after the page's own video
