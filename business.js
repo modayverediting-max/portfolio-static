@@ -237,7 +237,7 @@
     var first = document.querySelector('.biz-ba');
     if (!first) return;
     var PANE = { before: 0, after: 1, together: 2, sfx: 1 };
-    var SFX = { villa: 1, offplan: 1, zagros: 1 };     // sets with a sound-design-only file «<set>-sfx.m4a»
+    var SFX = { villa: 1, offplan: 1, zagros: 1, realty: 1 };     // sets with a sound-design-only file «<set>-sfx.m4a»
     // Raise this number whenever a video or sound file is replaced under the same name, so no browser
     // mixes pieces of the old file it kept with the new one (that leaves the player loading forever)
     var V = '?v=5';
