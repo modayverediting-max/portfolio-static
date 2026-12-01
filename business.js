@@ -220,6 +220,7 @@
     'biz.ba_before': 'Before',
     'biz.ba_after': 'After',
     'biz.ba_together': 'Together',
+    'biz.ba_sfx': '🔊 Sound design',
     'biz.ba_seek': 'Video position',
     'biz.ba_toggle': 'Play or pause',
     'biz.me_name': 'Khalid',
@@ -235,8 +236,8 @@
   (function () {
     var first = document.querySelector('.biz-ba');
     if (!first) return;
-    var PANE = { before: 0, after: 1, together: 2 };
-    var MODES = ['before', 'after', 'together'];
+    var PANE = { before: 0, after: 1, together: 2, sfx: 1 };
+    var SFX = { villa: 1, offplan: 1, zagros: 1 };     // sets with a sound-design-only file «<set>-sfx.m4a»
     // Raise this number whenever a video or sound file is replaced under the same name, so no browser
     // mixes pieces of the old file it kept with the new one (that leaves the player loading forever)
     var V = '?v=5';
@@ -393,6 +394,21 @@
 
     Array.prototype.slice.call(first.parentNode.querySelectorAll('.biz-ba')).forEach(function (ba) {
       var set = ba.getAttribute('data-set');
+      // 2026-12-01, his words: «لكل فيديو مسويينه إحنا نضيف له sound design، يعني زي النسخة يقدر يسمع بس الsound design… في خانة معًا، بعد، وقبل… أو emoji صوت».
+      // The sets that have a sound-design-only file (his Premiere sequence with the speech muted) get a FOURTH button: the picture of «بعد»,
+      // the sound design alone. This player's own list of versions, so the other sets keep three.
+      var MODES = SFX[set] ? ['before', 'after', 'together', 'sfx'] : ['before', 'after', 'together'];
+      if (SFX[set]) {
+        var sfxTab = document.createElement('button');
+        sfxTab.type = 'button';
+        sfxTab.className = 'biz-ba-tab biz-ba-tab-sfx';
+        sfxTab.setAttribute('data-ba', 'sfx');
+        sfxTab.setAttribute('aria-pressed', 'false');
+        sfxTab.setAttribute('data-i18n', 'biz.ba_sfx');
+        sfxTab.textContent = (document.documentElement.lang || 'ar').indexOf('en') === 0 ? '🔊 Sound design' : '🔊 ساوند ديزاين';
+        ba.querySelector('.biz-ba-tabs').appendChild(sfxTab);
+        ba.classList.add('has-sfx');
+      }
       var base = './assets/compare/' + set;
       var frame = ba.querySelector('.biz-ba-frame');
       var video = ba.querySelector('.biz-ba-video');
@@ -423,7 +439,7 @@
       var pill = ba.querySelector('.biz-ba-pill');
       // HIS RULE 2026-11-12: lead the visitor through the three versions. From «معا» the «بعد» button shakes until it is pressed,
       // then «قبل» shakes until it is pressed; whichever is still unseen comes next, so each visitor sees all three.
-      var GUIDE = ['after', 'before'];
+      var GUIDE = SFX[set] ? ['after', 'before', 'sfx'] : ['after', 'before'];
       var seenModes = { together: true };
       var guideTimer = 0, inView = false;
       var guideTarget = function () {
