@@ -259,9 +259,8 @@
     // picture of his own talking-head set: on /real-estate HIS OWN set («talk») gives its place to the Zagros Towers reel, which leads the page:
     // zagros, realty, villa, offplan. /business keeps talk, villa, offplan, realty.
     if (REAL_ESTATE) { first.setAttribute('data-set', 'zagros'); first.parentNode.insertBefore(first, second); }
-    // Same day, with pictures of «realty» and the villa: «هذا الفيديو خلّيه في مكان الرجل اللي قاعد يتكلم باللغة الإنجليزية»: on /real-estate the two swap
-    // places: zagros, villa, realty, offplan
-    if (REAL_ESTATE) second.parentNode.insertBefore(third, second);
+    // Then, with a picture of the grid and a red line across the top row: «الفيديو هذا خلّيه جنب الفيديو اللي سويناه الأخير، خليهم في زوج في القائمة في الفوق»:
+    // the top row (2 players a row) is zagros + realty, then villa + offplan. That is the order above, so no swap.
     first.parentNode.classList.add('has-4');
 
     var players = [];
