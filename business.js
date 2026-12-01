@@ -14,6 +14,11 @@
   var REAL_ESTATE = document.documentElement.getAttribute('data-sector') === 'real-estate';
   var PAGE_NAME = REAL_ESTATE ? 'صفحة العقار' : 'صفحة أصحاب الأعمال';
 
+  // Questions only the real-estate page asks (the AI-video one): shown there, removed from /business
+  document.querySelectorAll('.biz-re-only').forEach(function (el) {
+    if (REAL_ESTATE) el.hidden = false; else el.remove();
+  });
+
   // What the visitor's WhatsApp message starts with
   var MSG_AR = {
     sample: 'هلا خالد، شفت صفحتك وأبي أجرّب أول فيديوهين.',
@@ -179,8 +184,11 @@
       'biz.ben2_b': 'كل ثانية في الفيديو محسوبة، فيفهم المكان والمميزات في أقل من دقيقة.',
       'biz.ben2_c': 'كل كلمة مختارة عشان يحس إنك فاهم السوق، فيثق فيك قبل لا يراسلك.',
       'biz.pain_title': 'ليش تضيع عليك الصفقات؟',
-      'biz.pain_sub': 'عميلك يدوّر عليك قبل لا يحجز معاينة. إذا ما لقى لك شي جديد، يروح للي يشوفه كل يوم.',
+      'biz.pain_sub': 'عميلك يفتح حسابك قبل لا يحجز معاينة. إذا لقاه صور عقارات وبس، يروح للي يشوفه كل يوم.',
       'biz.pain1_d': 'تتحمس وتصوّر العقار، بس المونتاج ياخذ وقت وانت مشغول بالمعاينات، فتظل المقاطع مكانها. وكل مقطع ما نزل، فرصة بيع راحت عليك.',
+      'biz.pain2_d': 'إعلانك يمر على الناس وما أحد يتصل، لأنهم ما يعرفونك. وكل ما وقفت عن النشر، ترجع تبدأ من الصفر.',
+      'biz.q8': 'ليش ما أسوي الفيديو بالذكاء الاصطناعي من الصور؟',
+      'biz.a8': 'تقدر، بس المشتري يبي يشوف العقار زي ما هو، ويشوفك انت. المقطع الحقيقي بصوتك يخليه يثق فيك قبل لا يراسلك.',
       'biz.pain3_d': 'كلامك زين، بس المشاهد يطلع من الفيديو قبل لا يوصل لأقوى ميزة في العقار.',
       'biz.step1_d': 'قبل لا نبدأ، أفهم أي عقار تبي تبيعه أول، وكم رسالة تبي توصلك ومن أي مشترين، ونختار مع بعض نوع الفيديو اللي يوصلك لها.',
       'biz.step2_d': 'كل المقاطع برابط واحد، وأرسل لك قبلها شو تقول وكيف تصوّر، عشان ما تعيد التصوير.',
@@ -201,8 +209,11 @@
       'biz.ben2_b': 'Every second of the video is counted, so they understand the location and features in under a minute.',
       'biz.ben2_c': 'Every word is chosen so they feel you know the market, and they trust you before sending a message.',
       'biz.pain_title': 'Why do deals slip away from you?',
-      'biz.pain_sub': 'Your customer looks you up before booking a viewing. If they find nothing new, they go to the one they see every day.',
+      'biz.pain_sub': 'Your customer opens your account before booking a viewing. If all they find is property photos, they go to the one they see every day.',
       'biz.pain1_d': 'You get excited and film the property, but editing takes time and you are busy with viewings, so the clips stay where they are. Every clip that never goes out is a sale you lost.',
+      'biz.pain2_d': 'People scroll past your listing and nobody calls, because they do not know you. And every time you stop posting, you start again from zero.',
+      'biz.q8': 'Why not make the video with AI from photos?',
+      'biz.a8': 'You can, but the buyer wants to see the property as it really is, and to see you. A real clip with your voice makes them trust you before they message you.',
       'biz.pain3_d': 'What you say is good, but the viewer leaves before reaching the best feature of the property.',
       'biz.step1_d': 'Before we start, I learn which property you want to sell first, how many messages you want and from which buyers, and we choose together the type of video that gets you there.',
       'biz.step2_d': 'All the clips in one link, and beforehand I send you what to say and how to film, so you do not have to film again.',
