@@ -368,6 +368,19 @@ section.biz-ba-sec { padding: 4px 0 64px; }
 [data-theme="dark"] .biz-ba-tabs { background: rgba(255, 255, 255, .08); box-shadow: none; }
 .biz-ba-tab { min-width: 78px; padding: 9px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--brand1); font: inherit; font-size: 15.5px; font-weight: 700; line-height: 1.4; cursor: pointer; position: relative; z-index: 1; transition: color .25s ease, transform .15s ease; }
 .biz-ba-tab:active { transform: scale(.94); }
+/* The «Sound Design» mark over the picture while that version is on: the look of the «After» mark, with sound bars that move while it plays */
+.biz-ba-sfxmark { position: absolute; top: 4.5%; left: 50%; z-index: 2; display: flex; align-items: center; gap: 9px; padding: 5px 16px 6px; border: 1px solid rgba(160, 200, 255, .45); border-radius: 999px; background: rgba(8, 18, 52, .78); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; font-style: italic; font-weight: 700; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -8px); transition: opacity .3s ease, transform .3s ease; }
+.biz-ba.is-sfx .biz-ba-sfxmark { opacity: 1; transform: translate(-50%, 0); }
+.biz-ba.is-full .biz-ba-sfxmark { top: 78px; font-size: 19px; }
+.biz-ba.is-full.is-clean .biz-ba-sfxmark { top: 4.5%; }
+.biz-ba-eq { display: flex; align-items: center; gap: 2.5px; height: 14px; }
+.biz-ba-eq i { width: 3px; height: 100%; border-radius: 2px; background: #6FB6FF; transform: scaleY(.3); }
+.biz-ba.is-sfx.is-playing .biz-ba-eq i { animation: biz-ba-eq .9s ease-in-out infinite; }
+.biz-ba-eq i:nth-child(2) { animation-delay: -.6s !important; }
+.biz-ba-eq i:nth-child(3) { animation-delay: -.25s !important; }
+.biz-ba-eq i:nth-child(4) { animation-delay: -.75s !important; }
+@keyframes biz-ba-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .biz-ba.is-sfx.is-playing .biz-ba-eq i { animation: none; transform: scaleY(.7); } }
 /* Four buttons (2026-12-01, «ساوند ديزاين» added): tighter, so the row still fits above a phone-wide player */
 .biz-ba.has-sfx .biz-ba-tab { min-width: 0; padding: 9px 13px; font-size: 14.5px; white-space: nowrap; }
 @media (max-width: 400px) { .biz-ba.has-sfx .biz-ba-tab { padding: 8px 9px; font-size: 13px; } }

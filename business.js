@@ -408,6 +408,14 @@
         sfxTab.textContent = (document.documentElement.lang || 'ar').indexOf('en') === 0 ? '🔊 Sound design' : '🔊 ساوند ديزاين';
         ba.querySelector('.biz-ba-tabs').appendChild(sfxTab);
         ba.classList.add('has-sfx');
+        // Same day: he asked for the two-screen picture with «Sound Design» written on it, then took my suggestion instead («نسوي هذا الشيء أظن أنه
+        // كويس»): the picture of «بعد» stays full, and a small «Sound Design» mark in the style of the «After» mark sits over it, with sound
+        // bars that move while it plays.
+        var sfxMark = document.createElement('div');
+        sfxMark.className = 'biz-ba-sfxmark';
+        sfxMark.setAttribute('aria-hidden', 'true');
+        sfxMark.innerHTML = '<span class="biz-ba-eq"><i></i><i></i><i></i><i></i></span>Sound Design';
+        ba.querySelector('.biz-ba-frame').insertBefore(sfxMark, ba.querySelector('.biz-ba-play'));
       }
       var base = './assets/compare/' + set;
       var frame = ba.querySelector('.biz-ba-frame');
@@ -652,7 +660,10 @@
         var first = fetchSound(mode);
         soundsTried = false;
         first.then(function () {
-          MODES.reduce(function (p, m) { return p.then(function () { if (prepared) return fetchSound(m); }); }, Promise.resolve()).then(function () {
+          // HIS REPORT 2026-12-01: «أول ثواني ما تشتغل فيها الساوند ديزاين على كامل الفيديوهات… التحميل يطوّل». The other sounds came one after
+          // the other, so the fourth (the sound design) waited for two whole files before it even started. For the player the visitor
+          // pressed they now all come TOGETHER, right after the one on screen.
+          Promise.all(MODES.map(function (m) { return prepared ? fetchSound(m) : null; })).then(function () {
             soundsTried = true;     // the three were asked for (in, or failed): the others may use the line again
             readyNext();
           });
@@ -767,6 +778,13 @@
       });
 
       tabs.forEach(function (tab) {
+        // The finger or the mouse reaching a button already fetches its sound, so it is in by the time the button is pressed
+        var early = function () {
+          var m = tab.getAttribute('data-ba');
+          if (gains && !buffers[m] && (prepared || ba.classList.contains('is-started'))) fetchSound(m);
+        };
+        tab.addEventListener('pointerenter', early);
+        tab.addEventListener('touchstart', early, { passive: true });
         tab.addEventListener('click', function () {
           var next = tab.getAttribute('data-ba');
           if (next === mode) return;
@@ -780,7 +798,8 @@
             t.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
           placePill();
-          video.style.transform = 'translateX(-' + (PANE[mode] * 100 / 3).toFixed(4) + '%)';
+          ba.classList.toggle('is-sfx', mode === 'sfx');
+          video.style.transform ='translateX(-' + (PANE[mode] * 100 / 3).toFixed(4) + '%)';
           cover.style.transform = video.style.transform;
           if (!calm && stage.animate) {
             stage.animate([{ filter: 'blur(16px) brightness(1.3)' }, { filter: 'blur(0) brightness(1)' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
