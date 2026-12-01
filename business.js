@@ -422,6 +422,20 @@
       return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
     };
 
+    // ?debug=1 shows, at the bottom of the screen, what each player is doing. 2026-12-01: a player stayed at 0:00 on his iPhone, and a
+    // phone cannot be looked into from the computer; a screenshot of this panel tells what happened. Nobody sees it without the word.
+    var DEBUG = /[?&]debug=1/.test(location.search), debugRows = [];
+    if (DEBUG) {
+      var debugBox = document.createElement('pre');
+      debugBox.style.cssText = 'position:fixed;left:4px;right:4px;bottom:4px;z-index:99999;margin:0;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.85);color:#7CFC9A;font:11px/1.4 monospace;direction:ltr;text-align:left;white-space:pre-wrap;pointer-events:none';
+      document.body.appendChild(debugBox);
+      setInterval(function () {
+        var shown = Array.prototype.filter.call(document.querySelectorAll('.biz-ba-cover'), function (c) { return c.complete && c.naturalWidth; }).length;
+        debugBox.textContent = 'line ' + (line.mbps ? line.mbps.toFixed(1) + 'Mbps' : '?') + ' | pictures ' + shown + '/4 | active ' + active +
+          ' | ' + navigator.userAgent.replace(/^.*?\(([^;)]*).*?(CriOS|FxiOS|Instagram|Version)\/?([\d.]*).*$/, '$1 $2 $3') + '\n' + debugRows.map(function (f) { return f(); }).join('\n');
+      }, 500);
+    }
+
     Array.prototype.slice.call(first.parentNode.querySelectorAll('.biz-ba')).forEach(function (ba) {
       var set = ba.getAttribute('data-set');
       // 2026-12-01, his words: «لكل فيديو مسويينه إحنا نضيف له sound design، يعني زي النسخة يقدر يسمع بس الsound design… في خانة معًا، بعد، وقبل… أو emoji صوت».
@@ -775,6 +789,14 @@
         restSounds: function (mainOnly) { restSounds(mainOnly); }
       };
       players.push(player);
+      var lastErr = '';
+      if (DEBUG) debugRows.push(function () {
+        var b = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
+        return set + ' ' + (video.currentSrc || '-').split('/').pop().split('?')[0] + ' rs' + video.readyState + ' ns' + video.networkState +
+          ' t' + video.currentTime.toFixed(1) + ' buf' + b.toFixed(1) + (video.paused ? ' paused' : ' run') + (wanted ? ' W' : '') +
+          (ba.classList.contains('is-playing') ? ' P' : '') + (ba.classList.contains('is-loading') ? ' L' : '') +
+          (video.error ? ' err' + video.error.code : '') + (stalls ? ' st' + stalls : '') + (lastErr ? ' ' + lastErr : '');
+      });
 
       var start = function () {
         audioContext();
@@ -805,7 +827,7 @@
           if (!wanted) return;
           if (video.error) video.load();     // a failed load gets a fresh try
           if (video.ended) video.currentTime = 0;
-          video.play().catch(function (err) { console.warn(err); ba.classList.remove('is-loading'); });
+          video.play().catch(function (err) { console.warn(err); lastErr = err && err.name; ba.classList.remove('is-loading'); });
           armWatch();     // a slow line: still no picture after three and a half seconds, and the next lighter file takes over
         });
       };
