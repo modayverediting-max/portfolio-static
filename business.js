@@ -242,9 +242,7 @@
     var V = '?v=4';
 
     var second = first.cloneNode(true);
-    // 2026-12-01, his words «حطّه في مكان الفيديو الخاص فيّ… شيله من الreal estate بس لا تشيله من الbusiness… يبيّن أول ما يدخل الزائر»:
-    // on /real-estate the Zagros Towers reel takes the place of «realty» and leads the page; /business keeps «realty» as before
-    second.setAttribute('data-set', REAL_ESTATE ? 'zagros' : 'realty');
+    second.setAttribute('data-set', 'realty');
     // Each page leads with its own video
     if (REAL_ESTATE) first.parentNode.insertBefore(second, first); else first.parentNode.appendChild(second);
     // 2026-11-25, his words: «حطهم في الأعمال وفي العقار»: the villa tour is the third set on both pages, right after the page's own video
@@ -257,6 +255,10 @@
     var fourth = first.cloneNode(true);
     fourth.setAttribute('data-set', 'offplan');
     third.parentNode.insertBefore(fourth, third.nextSibling);
+    // 2026-12-01, his words «حطّه في مكان الفيديو الخاص فيّ… شيله من الreal estate بس لا تشيله من الbusiness… يبيّن أول ما يدخل الزائر», then with a
+    // picture of his own talking-head set: on /real-estate HIS OWN set («talk») gives its place to the Zagros Towers reel, which leads the page:
+    // zagros, realty, villa, offplan. /business keeps talk, villa, offplan, realty.
+    if (REAL_ESTATE) { first.setAttribute('data-set', 'zagros'); first.parentNode.insertBefore(first, second); }
     first.parentNode.classList.add('has-4');
 
     var players = [];
