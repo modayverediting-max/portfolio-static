@@ -239,7 +239,7 @@
     var MODES = ['before', 'after', 'together'];
     // Raise this number whenever a video or sound file is replaced under the same name, so no browser
     // mixes pieces of the old file it kept with the new one (that leaves the player loading forever)
-    var V = '?v=4';
+    var V = '?v=5';
 
     var second = first.cloneNode(true);
     second.setAttribute('data-set', 'realty');
