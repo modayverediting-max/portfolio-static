@@ -247,6 +247,18 @@
   (function () {
     var first = document.querySelector('.biz-ba');
     if (!first) return;
+    // The players' size comes from the screen height measured once, when the page opens (see .biz-ba-frame in business.css). It is
+    // measured again only when the width changes (the phone turned, or a computer window got wider or narrower), never when only the
+    // height does: that is the browser's bars folding away while he scrolls, and the frames must not grow and shrink with them.
+    var lockedWidth = 0;
+    var lockHeight = function () {
+      if (window.innerWidth === lockedWidth) return;
+      lockedWidth = window.innerWidth;
+      document.documentElement.style.setProperty('--ba-vh', (window.innerHeight / 100).toFixed(2) + 'px');
+    };
+    lockHeight();
+    window.addEventListener('resize', lockHeight);
+
     var PANE = { before: 0, after: 1, together: 2, sfx: 1 };
     var SFX = { villa: 1, offplan: 1, zagros: 1, realty: 1 };     // sets with a sound-design-only file «<set>-sfx.m4a»
     // Raise this number whenever a video or sound file is replaced under the same name, so no browser
