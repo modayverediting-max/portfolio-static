@@ -585,7 +585,7 @@
       // Full quality where the device AND the line can take it, then the light file, then the small one that starts at once on a slow line
       var stage = ba.querySelector('.biz-ba-stage');
       var top = '', picked = null, stalls = 0, wanted = false, prepared = false, shakeNext = false, slowTimer = 0;
-      var headReady = false, headTimer = 0, restBusy = false, restTries = 0, circleTimer = 0, soundsTried = false;
+      var headReady = false, resumeAt = 0, headTimer = 0, restBusy = false, restTries = 0, circleTimer = 0, soundsTried = false;
       var file = '';
       var smooth = function (codecs, width, height, bitrate) {
         return navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="' + codecs + '"', width: width, height: height, bitrate: bitrate, framerate: 30 } })
@@ -614,6 +614,11 @@
         // was made ready, and then moved to a lighter file, waited forever for a first byte that was never asked for.
         video.preload = 'auto';
         video.src = base + suffix + '.mp4' + V;
+        if (resumeAt) video.addEventListener('loadedmetadata', function once() {
+          video.removeEventListener('loadedmetadata', once);
+          if (resumeAt) video.currentTime = resumeAt;
+          resumeAt = 0;
+        });
       };
       var pick = function () {
         if (picked) return picked;
@@ -836,9 +841,13 @@
         release: function () {
           if (stop) { stop.abort(); stop = null; }
           for (var i = 0; i < jobs.length; i++) if (!pieces[i]) jobs[i] = null;
-          // What is in stays in, on a good line. On a slow one the browser keeps fetching behind a head that is ready (measured 2026-12-07:
-          // 16 seconds more, and the pressed video stuttered), so the head lets go too; it comes back from the browser's own store.
-          if (ba.classList.contains('is-started') || (headReady && lineSpeed() >= 12)) return;
+          // Every other player lets go of its download, also one that was played before (measured on the live site 2026-12-07: paused videos
+          // kept their streams open on the one connection, and the third video pressed waited four seconds and dropped to the small file).
+          // Its picture stands in, it remembers its moment, and what it had comes back from the browser's own store.
+          if (ba.classList.contains('is-started')) {
+            resumeAt = video.ended ? 0 : video.currentTime;
+            ba.classList.remove('is-started', 'is-playing');
+          }
           headReady = false;
           prepared = false;
           wanted = false;
@@ -950,7 +959,7 @@
       });
 
       video.addEventListener('playing', function () {
-        if (!wanted) { video.pause(); video.currentTime = 0; headIn(); return; }     // it was only warming up
+        if (!wanted) { video.pause(); if (!resumeAt) video.currentTime = 0; headIn(); return; }     // it was only warming up
         clearTimeout(slowTimer);
         clearTimeout(circleTimer);
         if (stallOver() > 350 && ++stalls >= 2 && lighter()) return;     // a lighter file takes over at the same moment
