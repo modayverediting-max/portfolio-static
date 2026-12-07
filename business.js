@@ -603,7 +603,7 @@
       // Full quality where the device AND the line can take it, then the light file, then the small one that starts at once on a slow line
       var stage = ba.querySelector('.biz-ba-stage');
       var top = '', picked = null, stalls = 0, wanted = false, prepared = false, shakeNext = false, slowTimer = 0;
-      var headReady = false, resumeAt = 0, headTimer = 0, restBusy = false, restTries = 0, circleTimer = 0, soundsTried = false;
+      var headReady = false, healed = 0, resumeAt = 0, headTimer = 0, restBusy = false, restTries = 0, circleTimer = 0, soundsTried = false;
       var file = '';
       var smooth = function (codecs, width, height, bitrate) {
         return navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="' + codecs + '"', width: width, height: height, bitrate: bitrate, framerate: 30 } })
@@ -799,7 +799,7 @@
         if (wanted && !video.paused && !video.seeking && !scrubbing) {
           if (ctx.state !== 'running') ctx.resume();
           // The picture runs and its sound is here, but nothing sounds: start it (no event is missed this way)
-          if (!placed[k] && pieces[k] && !sources.length && video.readyState >= 3 && ba.classList.contains('is-playing')) { sound(); return; }
+          if (!placed[k] && pieces[k] && !sources.length && video.readyState >= 3 && ba.classList.contains('is-playing') && Date.now() - healed > 400) { healed = Date.now(); sound(); return; }
           if (sources.length) { place(k); place(k + 1); }
         }
         for (i = k; i <= Math.min(k + 3, PIECES[set] - 1); i++) {
