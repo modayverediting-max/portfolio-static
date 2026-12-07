@@ -264,6 +264,15 @@
     // Raise this number whenever a video or sound file is replaced under the same name, so no browser
     // mixes pieces of the old file it kept with the new one (that leaves the player loading forever)
     var V = '?v=5';
+    // HIS REPORT 2026-12-07: «لمّا نضغط على sound design كأنه يجي بطء… يقعد يلف ويدور». Pressing play fetched four whole sound files (6 to 8 MB) next to
+    // the video, so the picture starved and a tab stayed silent until its whole file was in. Now the sound comes in 8-second pieces and
+    // every piece holds ALL the versions, so whatever tab is pressed is already there. Made by sound_pieces.py: run it when a sound
+    // changes, paste its two lines here and raise SV.
+    var SV = '?s=1', PIECE = 8, PIECE_PAD = 0.1, PIECE_FADE = 0.012;
+    var PIECE_MODES = ['before', 'after', 'together', 'sfx'];
+    var PIECES = {"talk": 6, "realty": 7, "villa": 9, "offplan": 14, "zagros": 17, "dubai": 13};
+    // A few hundred bytes of each cover, inside the page: the frame is never empty while the real picture is on its way
+    var TINY = {"talk": "UklGRlABAABXRUJQVlA4IEQBAAAwBwCdASowABwAPxF0s1GsJqSisBqoAYAiCWwAnTLQEAEFwC1e60WMss0i1d6fiiC09vXCQkrQFTO1gmQ6w2fPZAAA2mhnQULt8Ey+LWBt+1oB82SvEtwy0kJc7BYXiKKV4IBOvQ6Z7P+Oo+LM/H0x/RHTgosmzvW30pUQcsCjmM/eOVF08q9ObYLhbzACxJRs4zJuEnsZfcneR0rY93qOFathxxHYmHb7683/qHYzruq+SFQNzqheKtOLwqPJG0a88xUtlsRDwmB/lFZdvs9C6sJZ1wztprR+ABTfLcOOGy9sNWGvCstteH3QhRJbXNMh0AQYBID3C9c+LSvnn5oIasO/prHfIVPRXg9jniLGyKGFJ8YAy3OqqleJnAirmoCdpDeNCQKX5i+0mb2ZGgxJmQnbTdYTp8tEDbYvywXpZegAAAA=", "realty": "UklGRmYBAABXRUJQVlA4IFoBAAAwCACdASowABwAPxF2tFKsJyUiqrgMAYAiCWQAvgOzP1Ps+tY4f9hJURjW1PmvWZgmzIr8m5blf7JCPidoq9Lg1a9frdHm3sDoAAD+T6kTWzHqi+71qpSfVWgsvv1iu3GRdt+2/UBVUBLa1IjdWBVyXD4V2pzDkrjxbTI+hFKxEpltfcaJddqFhfYP7ygclFKnuU/z79wbJ7KqVZ3GUFg3g1Y74f1naXOmwKw1CwVdTvU/+4HJMhsgvzVwIIgRIk7tzaYt84SAhi3pQx01NIUqXldASXA/lBCLFI7FDZvW7oKMSQNmqcLTMsQ+KTLl+McmDJ7ropeh/2ykHM9wDt5v439MWymBUDpE3DOELuGcMTNl7OQkt7Wf2h1EQm3J4DldNbFnfE3JlHPcLnS2Yy52jaO3JP1ZrMEUrNqd7n/36g55rywob+8LdSZhOIrMaKvaDXmMumGXZhAA", "villa": "UklGRlIBAABXRUJQVlA4IEYBAACQBwCdASowABwAPxF+tVOsKCUiqqgBgCIJaACpJ3LpGFARuzNUVVwK4xiMQpRoHYP3vp6h884J/YiXgBKG9XfMUOcaNRAA/sFJUx98lhhglHY5KBqNUWKpVtcBhdBWuZLvn+4ODR7nNEAmjlLjFYE5z3X6S9CU+M4KiFXA4znx79ZDzfPgV4XjxuUlqfR/3chA1krF54EVy7nznRSM6O9njnDJi0uTWO8GLHod5GF2CE4Uy1hM0RFJgjjktkqMH8/Tmhqtmbgzs2DhiXmOX3i5M6OVnWHnAUnJVNGXLrzpKoKz73V8BoXTUTjejqGZ7g8Z6R4jV18d98EjmlFHsQ9RFYNPlFbxf2QOremsXgWqlw1MCzXRjemxu3EI3J/YI6oxN+BYtYxaejEbHaZx/FPp4naOUBSOKS08UnombVQqiU93aZRkAA==", "offplan": "UklGRiYBAABXRUJQVlA4IBoBAABQBgCdASowABwAPxFyrlCsJqQisBVdUYAiCWIAt7wJ7lw+quMCdc7oG4S/MzltDBKsMn0nREExFH+sAAD+xwArO/v/T1bHVVQ97s8Q0JQ4RZVLnzk2gaQbSY5opLn/kXX+CLX9FVX+vWniEUysECPV8qWfIDPw2JzJaaQxfhdelLp/bno98B305zQxPoXf45qJivn6dE27Rk+AjyATH2e5RXQId0cFsNVJyN366DqlnFuWygPJ11Q5kl1vL14Z2ofyODrvJPk4tD/8oiYJMAI1r4Z5wHo3jxRzxr1JbbT4AgOVPdvvLPBzVhJdgW2HSTHOtCuRsiY7mVtzX2XKv9pDiHjSfM6YTrf95pR+clfeD7crhKkKNc8AAAA=", "zagros": "UklGRooBAABXRUJQVlA4IH4BAACQBwCdASowABwAPxF+s1QsKCQjJWzJgCIJZACuT4qGeZ6+siw/JDF/MXBngfhu6K+eVYQ4W4oswzOwuvXZTH1hr5O3mAAA/SJ/ysIMz3S+MHK5dHacr5E33LHsi4n05uzcwfe3V4aCjETnQCMmEomb1HB2VsiuSIN0Tp6UT2fAX9lWHIdsG9MFwzeX0xO6PicJmis73ytfa/4s0Pu7Z333M8nw3k2mtJpq1buJ/wttWEJBhc8JVIVF7NkEAwBs8Vbbfdf+PNDVOAKDLWBtrhmj4c9dYYbr90tc1VSMCeBGdiXLvaLiFsGH11zNYHObtsxZHBFo0KddS6vzt5THey3MTZ4htlH5iDmhETpQ5FsG7P5EePo/KKAP9jO9V5YHFlfWGi9ToQxIt1WlNLdV884l+XGQvodv926pp8ba64wus5m0GClawrrmZMDEtB6TZ/ule5ZrjuiUeEb0+bho5XqxXv1x/nAR9waHjf6rwAnyF4H5IcYaRVj3NSI4aAAA", "dubai": "UklGRpQBAABXRUJQVlA4IIgBAACQCACdASowABwAPxF0sFGsJqSisBqoAYAiCUAYOl5HNW45lVVxjrsDOXTwEvHCn8ETg+e2IQU34nsHzwr8xa1SfopT9Bm9mySxRY78AAD+5zwE+eYkrrakPTs9gJAl3yT/mYGBzslyUI6SDXqYbQgHJCcW05KJlJpMTZRnwrkEH9z6sjcJomsMySS65lCitt0gZBLz2mo0s8pYWTwF0jjYCvVIKGV+y6Y5uIAs2OcFkTpved4nQYJI1NVG4H33BiNe3acWCn8yD0nsu3RRgl4QXu96aZcihy+YTA7zGXW22SkQsihp1ZFHX3TebfdfQOhmLF8njQ+FFFj5F4pfGqjBAXt/oVBVudMTUJtXFYAv/u+0JDQTLJ5n6+uYF2O5K6Z9bsK5K79pTE9nqHaXJFeG9hXplxrypgGqybIn125qWZLiq3F7b8ravYX14sAdfjb7BIMNUSwI7ju/Ukd5ieQ1yQhAt3gVrjE4I6wj5wEcr/9e9tSRbwnf6QHKqdpKUXqAUyf+iM6AAA=="};
 
     var second = first.cloneNode(true);
     second.setAttribute('data-set', 'realty');
@@ -313,8 +322,7 @@
         var i;
         // Pictures first, so every player starts at once; then the sound of the version on screen of each; then the other sounds
         for (i = 0; i < players.length; i++) if (players[i].waits()) { players[i].prepare(); return; }
-        for (i = 0; i < players.length; i++) if (players[i].lacksSound(true)) { players[i].restSounds(true); return; }
-        for (i = 0; i < players.length; i++) if (players[i].lacksSound(false)) { players[i].restSounds(false); return; }
+        for (i = 0; i < players.length; i++) if (players[i].lacksSound()) { players[i].restSounds(); return; }
       }, 80);
     };
     var ctx = null, master = null;
@@ -557,11 +565,12 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
       new MutationObserver(placePill).observe(ba.querySelector('.biz-ba-tabs'), { childList: true, subtree: true, characterData: true });
       var mode = 'together';
-      var buffers = {}, gains = null, sources = [], jobs = {}, stop = null, began = 0, scrubbing = false;
+      var pieces = [], jobs = [], failedAt = [], placed = {}, gains = null, sources = [], stop = null, began = 0, scrubbing = false;
 
       var cover = ba.querySelector('.biz-ba-cover');
       cover.fetchPriority = 'high';
       cover.decoding = 'async';
+      if (TINY[set]) { cover.style.backgroundImage = 'url(data:image/webp;base64,' + TINY[set] + ')'; cover.style.backgroundSize = '100% 100%'; }
       cover.src = base + '.webp' + V;
       coversIn.push(new Promise(function (done) {
         if (cover.complete && cover.naturalWidth) return done();
@@ -656,7 +665,11 @@
         return lasted;
       };
       video.addEventListener('waiting', function () {
-        if (wanted) ba.classList.add('is-loading');
+        // The circle shows only for a stop that lasts: a blink must not look like a slow line
+        clearTimeout(circleTimer);
+        circleTimer = setTimeout(function () {
+          if (wanted && !video.paused && video.readyState < 3) ba.classList.add('is-loading');
+        }, 450);
         if (video.seeking || scrubbing || !ba.classList.contains('is-started')) return;     // the visitor moved the time: that is not a slow line
         stalledAt = performance.now();
         clearTimeout(stallTimer);
@@ -677,58 +690,106 @@
       var silence = function () {
         sources.forEach(function (s) { try { s.stop(); } catch (e) {} });
         sources = [];
+        placed = {};
       };
-      var addSource = function (m, at) {
-        if (at >= buffers[m].duration) return;
-        var s = ctx.createBufferSource();
-        s.buffer = buffers[m];
-        s.connect(gains[m]);
-        s.start(0, at);
-        sources.push(s);
+      var pieceNow = function () { return Math.max(0, Math.min(PIECES[set] - 1, Math.floor((video.currentTime || 0) / PIECE))); };
+      // Puts one piece on the sound clock, all its versions together (the tab that is on decides which one is heard). Two pieces
+      // overlap for a blink at their border, one fading into the other, so the border is not heard.
+      var place = function (k) {
+        if (!pieces[k] || placed[k]) return;
+        var pos = Math.max(0, ctx.currentTime + 0.01 - began);
+        var from = k ? k * PIECE - PIECE_FADE : 0, to = (k + 1) * PIECE + PIECE_FADE;
+        var lastOne = k === PIECES[set] - 1;
+        var at = Math.max(pos, from), head = Math.max(0, k * PIECE - PIECE_PAD);
+        if (at >= to) return;
+        placed[k] = true;
+        var when = began + at;
+        MODES.forEach(function (m) {
+          var b = pieces[k][m];
+          if (!b || at - head >= b.duration) return;
+          var s = ctx.createBufferSource(), env = ctx.createGain();
+          s.buffer = b;
+          s.connect(env);
+          env.connect(gains[m]);
+          env.gain.setValueAtTime(0, when);
+          env.gain.linearRampToValueAtTime(1, when + PIECE_FADE * 2);
+          if (!lastOne && to - at > PIECE_FADE * 4) {
+            env.gain.setValueAtTime(1, began + to - PIECE_FADE * 2);
+            env.gain.linearRampToValueAtTime(0, began + to);
+          }
+          s.start(when, at - head);
+          if (!lastOne) s.stop(began + to);
+          s.onended = function () { var i = sources.indexOf(s); if (i >= 0) sources.splice(i, 1); };
+          sources.push(s);
+        });
       };
       var sound = function () {
         silence();
         if (!gains || video.paused || scrubbing) return;
-        var at = video.currentTime;
-        began = ctx.currentTime - at;
-        MODES.forEach(function (m) { if (buffers[m]) addSource(m, at); });
+        began = ctx.currentTime - video.currentTime;
+        var k = pieceNow();
+        place(k);
+        place(k + 1);
+        feed();
       };
-      // One sound file. It joins the running video the moment it is ready, in step with the ones already playing.
-      var fetchSound = function (m) {
-        if (jobs[m]) return jobs[m];
+      // One piece of sound, every version in it. It joins the running video the moment it is ready.
+      var fetchPiece = function (k) {
+        if (jobs[k]) return jobs[k];
         if (!stop && window.AbortController) stop = new AbortController();
-        jobs[m] = download(base + '-' + m + '.m4a' + V, stop && stop.signal)
-          .then(function (data) { return new Promise(function (ok, no) { ctx.decodeAudioData(data, ok, no); }); })
-          .then(function (buffer) {
-            if (buffers[m]) return;     // a second copy of the same sound (its first fetch was given up while it was still being read): one is enough, two would play it twice as loud
-            buffers[m] = buffer;
+        var job = jobs[k] = download(base + '-s' + k + '.bin' + SV, stop && stop.signal)
+          .then(function (data) {
+            var head = new DataView(data), same = {}, got = {};
+            return Promise.all(MODES.map(function (m) {
+              var i = PIECE_MODES.indexOf(m), at = head.getUint32(i * 8, true), size = head.getUint32(i * 8 + 4, true);
+              if (!size) return null;
+              if (!same[at]) same[at] = new Promise(function (ok, no) { ctx.decodeAudioData(data.slice(at, at + size), ok, no); });
+              return same[at].then(function (b) { got[m] = b; });
+            })).then(function () { return got; });
+          })
+          .then(function (got) {
+            if (pieces[k]) return;
+            pieces[k] = got;
             readyNext();     // the line may be free now for the next player
             if (!wanted || video.paused || video.seeking || scrubbing) return;
-            if (sources.length) addSource(m, Math.max(0, ctx.currentTime - began));
+            if (sources.length) { var n = pieceNow(); if (k === n || k === n + 1) place(k); }
             else if (video.readyState >= 3 && ba.classList.contains('is-playing')) sound();
           })
           .catch(function (err) {
-            jobs[m] = null;
-            if (!err || err.name !== 'AbortError') console.warn('sound did not load', err);
+            if (jobs[k] === job) jobs[k] = null;
+            if (!err || err.name !== 'AbortError') { failedAt[k] = Date.now(); console.warn('sound did not load', err); }
           });
-        return jobs[m];
+        return job;
       };
-      // The version on screen first, so the visitor hears it at once; the other two follow, one after the other
+      // Seconds of picture already in, ahead of this moment
+      var inHand = function () {
+        for (var i = 0; i < video.buffered.length; i++) if (video.buffered.start(i) <= video.currentTime + 0.1 && video.buffered.end(i) > video.currentTime) return video.buffered.end(i) - video.currentTime;
+        return 0;
+      };
+      // While it plays: the piece being heard and the next three are always in, one download at a time; old ones leave the memory
+      var feed = function () {
+        if (!gains) return;
+        var k = pieceNow(), i;
+        for (i = 0; i < pieces.length; i++) if (pieces[i] && (i < k - 1 || i > k + 4) && i !== 0) { pieces[i] = null; jobs[i] = null; }
+        if (wanted && !video.paused && !video.seeking && !scrubbing && sources.length) { place(k); place(k + 1); }
+        for (i = k; i <= Math.min(k + 3, PIECES[set] - 1); i++) {
+          if (pieces[i]) continue;
+          // The picture comes before the sound of later: with little of the video in hand, only what is about to be heard is fetched
+          if (i > k && i * PIECE - video.currentTime > 5 && inHand() < (i - k) * 5) return;
+          if (!jobs[i] && !(failedAt[i] && Date.now() - failedAt[i] < 1500)) fetchPiece(i).then(function () { if (wanted && !video.paused) feed(); });
+          return;
+        }
+      };
       var load = function () {
         audioContext();
         ensureGains();
-        var first = fetchSound(mode);
         soundsTried = false;
-        first.then(function () {
-          // HIS REPORT 2026-12-01: «أول ثواني ما تشتغل فيها الساوند ديزاين على كامل الفيديوهات… التحميل يطوّل». The other sounds came one after
-          // the other, so the fourth (the sound design) waited for two whole files before it even started. For the player the visitor
-          // pressed they now all come TOGETHER, right after the one on screen.
-          Promise.all(MODES.map(function (m) { return prepared ? fetchSound(m) : null; })).then(function () {
-            soundsTried = true;     // the three were asked for (in, or failed): the others may use the line again
-            readyNext();
-          });
+        var here = fetchPiece(pieceNow());
+        here.then(function () {
+          soundsTried = true;     // in, or failed: the others may use the line again
+          feed();
+          readyNext();
         });
-        return first;
+        return here;
       };
 
       // The first seconds of the picture are in: enough for an instant start. The browser stops fetching here (preload back to
@@ -747,14 +808,13 @@
       };
       video.addEventListener('progress', headCheck);
       video.addEventListener('canplaythrough', headCheck);
-      // The other two sounds of this player, one after the other, once every picture is ready
-      var restSounds = function (mainOnly) {
+      // The first piece of this player's sound (every version is in it), once every picture is ready
+      var restSounds = function () {
         restBusy = true;
         restTries++;
-        var list = mainOnly ? [mode] : [mode].concat(MODES.filter(function (m) { return m !== mode; }));
         audioContext();
         ensureGains();
-        list.reduce(function (p, m) { return p.then(function () { return fetchSound(m); }); }, Promise.resolve()).then(function () {
+        fetchPiece(pieceNow()).then(function () {
           restBusy = false;
           readyNext();
         });
@@ -766,14 +826,17 @@
           if (restBusy || (prepared && !headReady && !ba.classList.contains('is-started'))) return true;
           // The pressed player comes first: until its picture shows AND its three sounds are in, nothing else is fetched
           // (2026-11-26: the others getting ready kept its «قبل» / «بعد» sound waiting for five seconds)
-          return wanted && !video.paused && (!ba.classList.contains('is-playing') || (!soundsTried && MODES.some(function (m) { return !buffers[m]; })));
+          return wanted && !video.paused && (!ba.classList.contains('is-playing') || (!soundsTried && !pieces[pieceNow()]));
         },
         playing: function () { return wanted && !video.paused; },
         // Gives the line to the player the visitor pressed: one whose head is still on its way stops downloading
         release: function () {
           if (stop) { stop.abort(); stop = null; }
-          MODES.forEach(function (m) { if (!buffers[m]) jobs[m] = null; });
-          if (ba.classList.contains('is-started') || headReady) return;     // what is in stays in
+          for (var i = 0; i < jobs.length; i++) if (!pieces[i]) jobs[i] = null;
+          // What is in stays in, on a good line. On a slow one the browser keeps fetching behind a head that is ready (measured 2026-12-07:
+          // 16 seconds more, and the pressed video stuttered), so the head lets go too; it comes back from the browser's own store.
+          if (ba.classList.contains('is-started') || (headReady && lineSpeed() >= 12)) return;
+          headReady = false;
           prepared = false;
           wanted = false;
           clearTimeout(headTimer);
@@ -790,11 +853,11 @@
         // Not ready yet
         waits: function () { return !prepared && !ba.classList.contains('is-started'); },
         prepare: function () { prepare(); },
-        lacksSound: function (mainOnly) {
+        lacksSound: function () {
           if (restTries >= 8 || !(prepared || ba.classList.contains('is-started'))) return false;
-          return mainOnly ? !buffers[mode] : MODES.some(function (m) { return !buffers[m]; });
+          return !pieces[pieceNow()];
         },
-        restSounds: function (mainOnly) { restSounds(mainOnly); }
+        restSounds: function () { restSounds(); }
       };
       players.push(player);
       var lastErr = '';
@@ -846,13 +909,6 @@
       });
 
       tabs.forEach(function (tab) {
-        // The finger or the mouse reaching a button already fetches its sound, so it is in by the time the button is pressed
-        var early = function () {
-          var m = tab.getAttribute('data-ba');
-          if (gains && !buffers[m] && (prepared || ba.classList.contains('is-started'))) fetchSound(m);
-        };
-        tab.addEventListener('pointerenter', early);
-        tab.addEventListener('touchstart', early, { passive: true });
         tab.addEventListener('click', function () {
           var next = tab.getAttribute('data-ba');
           if (next === mode) return;
@@ -880,7 +936,6 @@
             ], { duration: 760, easing: 'ease-out' });
           }
           if (!gains) return;
-          if (!buffers[mode]) fetchSound(mode);
           var now = ctx.currentTime;
           MODES.forEach(function (m) {
             var g = gains[m].gain;
@@ -913,7 +968,7 @@
       });
       video.addEventListener('waiting', silence);
       video.addEventListener('seeking', silence);
-      video.addEventListener('seeked', sound);
+      video.addEventListener('seeked', function () { if (video.readyState >= 3) clearTimeout(circleTimer); sound(); });
       video.addEventListener('ended', function () { ba.classList.remove('is-playing'); silence(); setTimeout(function () { shakeTabs(true); }, 300); });
       var tip = ba.querySelector('.biz-ba-tip');
       var lastSeek = 0, ticking = false;
@@ -942,6 +997,7 @@
         paint();
         // The two clocks can slowly part; bring the sound back when they do
         if (sources.length && Math.abs(ctx.currentTime - began - video.currentTime) > 0.18) sound();
+        else if (wanted && !video.paused) feed();
       });
       var beginScrub = function () {
         scrubbing = true;
@@ -1035,7 +1091,7 @@
         ensureGains();
         // The first player fetches its sound first: that download measures the line. Once the line is known, the others go
         // straight to their picture, and their sound follows when the three pictures are ready.
-        (line.mbps ? Promise.resolve() : fetchSound(mode)).then(function () {
+        (line.mbps ? Promise.resolve() : fetchPiece(0)).then(function () {
           if (!prepared) return;     // meanwhile the visitor pressed another player
           return pick().then(function () {
             if (!prepared || !picked || wanted) return;
