@@ -260,7 +260,7 @@
     window.addEventListener('resize', lockHeight);
 
     var PANE = { before: 0, after: 1, together: 2, sfx: 1 };
-    var SFX = { villa: 1, offplan: 1, zagros: 1, realty: 1 };     // sets with a sound-design-only file «<set>-sfx.m4a»
+    var SFX = { villa: 1, offplan: 1, zagros: 1, realty: 1, dubai: 1 };     // sets with a sound-design-only file «<set>-sfx.m4a»
     // Raise this number whenever a video or sound file is replaced under the same name, so no browser
     // mixes pieces of the old file it kept with the new one (that leaves the player loading forever)
     var V = '?v=5';
@@ -288,6 +288,14 @@
     // (I had the two names mixed up twice). On /real-estate the two swap places: zagros + offplan on top, then villa + realty.
     if (REAL_ESTATE) { second.parentNode.insertBefore(fourth, second); second.parentNode.appendChild(second); }
     first.parentNode.classList.add('has-4');
+    // 2026-12-07, his words «بدي إياك ترفع هذا الفيديو على الموقع»: the Dubai South reel (the presenter in the dark suit) is the fifth set on /real-estate.
+    // His top pair stays; the new one opens the second row and the last one sits centred under the two pairs.
+    if (REAL_ESTATE) {
+      var fifth = first.cloneNode(true);
+      fifth.setAttribute('data-set', 'dubai');
+      third.parentNode.insertBefore(fifth, third);
+      first.parentNode.classList.add('has-5');
+    }
 
     var players = [];
     // HIS ASK 2026-11-26: «الفيديو حمّل، مش لمّا تضغط عليه يقعد يحمّل». Once the page has shown, the players get ready by
