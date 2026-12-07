@@ -321,11 +321,19 @@
         if (!active) return;
         if (players.some(function (p) { return p.holds(); })) return;     // one at a time
         // A video is playing on a line with nothing to spare: the others wait until it stops
-        if (players.some(function (p) { return p.playing(); }) && lineSpeed() < 30) return;
-        var i;
+        // ... except for the small first piece of each one's sound, once the playing video has enough in hand
+        var i, busyOne = players.filter(function (p) { return p.playing(); })[0];
+        var nextSound = function () {
+          for (i = 0; i < players.length; i++) if (players[i].lacksSound()) { players[i].restSounds(); return true; }
+          return false;
+        };
+        if (busyOne && lineSpeed() < 30) { if (busyOne.easy()) nextSound(); return; }
+        // HIS REPORT 2026-12-07: «في المقطع الثالث راح يختفي الصوت». In a fresh browser only the first players had their sound ready; the third one
+        // fetched it after the press and played silent for seconds. So: the first player, then EVERY player's first sound, then the pictures.
+        if (players[0] && players[0].waits()) { players[0].prepare(); return; }
+        if (nextSound()) return;
         // Pictures first, so every player starts at once; then the sound of the version on screen of each; then the other sounds
         for (i = 0; i < players.length; i++) if (players[i].waits()) { players[i].prepare(); return; }
-        for (i = 0; i < players.length; i++) if (players[i].lacksSound()) { players[i].restSounds(); return; }
       }, 80);
     };
     var ctx = null, master = null;
@@ -788,7 +796,12 @@
         if (!gains) return;
         var k = pieceNow(), i;
         for (i = 0; i < pieces.length; i++) if (pieces[i] && (i < k - 1 || i > k + 4) && i !== 0) { pieces[i] = null; jobs[i] = null; }
-        if (wanted && !video.paused && !video.seeking && !scrubbing && sources.length) { place(k); place(k + 1); }
+        if (wanted && !video.paused && !video.seeking && !scrubbing) {
+          if (ctx.state !== 'running') ctx.resume();
+          // The picture runs and its sound is here, but nothing sounds: start it (no event is missed this way)
+          if (!placed[k] && pieces[k] && !sources.length && video.readyState >= 3 && ba.classList.contains('is-playing')) { sound(); return; }
+          if (sources.length) { place(k); place(k + 1); }
+        }
         for (i = k; i <= Math.min(k + 3, PIECES[set] - 1); i++) {
           if (pieces[i]) continue;
           // The picture comes before the sound of later: with little of the video in hand, only what is about to be heard is fetched
@@ -847,6 +860,7 @@
           return wanted && !video.paused && (!ba.classList.contains('is-playing') || (!soundsTried && !pieces[pieceNow()]));
         },
         playing: function () { return wanted && !video.paused; },
+        easy: function () { return !!pieces[pieceNow()] && (inHand() >= 6 || (video.duration && inHand() >= video.duration - video.currentTime - 0.5)); },
         // Gives the line to the player the visitor pressed: one whose head is still on its way stops downloading
         release: function () {
           if (stop) { stop.abort(); stop = null; }
@@ -878,7 +892,7 @@
         waits: function () { return !prepared && !ba.classList.contains('is-started'); },
         prepare: function () { prepare(); },
         lacksSound: function () {
-          if (restTries >= 8 || !(prepared || ba.classList.contains('is-started'))) return false;
+          if (restTries >= 40) return false;
           return !pieces[pieceNow()];
         },
         restSounds: function () { restSounds(); }
@@ -917,7 +931,8 @@
         });
         // A picture that is ready starts at once and its sound joins the moment it is in. A picture still on its way
         // gives the sound half a second, so the two start together when they can.
-        var patience = video.readyState >= 3 ? 0 : 500;
+        // 2026-12-07: a picture without its sound looks broken, so a sound still on its way is waited for, up to three seconds.
+        var patience = pieces[pieceNow()] ? 0 : 3000;
         Promise.all([pick(), Promise.race([soundReady, new Promise(function (go) { setTimeout(go, patience); })])]).then(function () {
           if (!wanted) return;
           if (video.error) video.load();     // a failed load gets a fresh try
@@ -1021,7 +1036,7 @@
         paint();
         // The two clocks can slowly part; bring the sound back when they do
         if (sources.length && Math.abs(ctx.currentTime - began - video.currentTime) > 0.18) sound();
-        else if (wanted && !video.paused) feed();
+        else if (wanted && !video.paused) { feed(); if (lineSpeed() < 30) readyNext(); }
       });
       var beginScrub = function () {
         scrubbing = true;
