@@ -348,7 +348,7 @@
     var line = { mbps: 0, bytes: 0, t0: 0, busy: false, tested: false, kept: 0, waiters: [] };
     try {
       var keptLine = JSON.parse(localStorage.getItem('modayver-line') || 'null');
-      if (keptLine && Date.now() - keptLine.t < 6 * 3600 * 1000) line.kept = keptLine.mbps;
+      if (keptLine && Date.now() - keptLine.t < 20 * 60 * 1000) line.kept = keptLine.mbps;
     } catch (e) {}
     var lineKnown = function (mbps) {
       line.mbps = mbps;
@@ -394,6 +394,16 @@
           } catch (e) {}
           // A file the browser already had says nothing about the line: keep the last measure, if there is one
           lineKnown(cached ? line.kept : Math.max(0.3, data.byteLength * 8 / took / 1000));
+        } else if (data.byteLength > 150000) {
+          // The line changes while he is on the page (measured 2026-12-07: an old measure of 11 on a line of 4 chose files too heavy for it):
+          // every later sound piece that really came over the line corrects the measure
+          try {
+            var seen = performance.getEntriesByName(new URL(url, location.href).href).pop();
+            if (seen && seen.transferSize > 0 && seen.duration > 30) {
+              var now = Math.max(0.3, data.byteLength * 8 / seen.duration / 1000);
+              lineKnown(line.mbps ? line.mbps * 0.5 + now * 0.5 : now);
+            }
+          } catch (e) {}
         }
         return data;
       }, function (err) {
@@ -841,6 +851,8 @@
         release: function () {
           if (stop) { stop.abort(); stop = null; }
           for (var i = 0; i < jobs.length; i++) if (!pieces[i]) jobs[i] = null;
+          // One that has finished fetching for now keeps what it has: it starts at once when its turn comes
+          if ((headReady || ba.classList.contains('is-started')) && video.networkState !== 2) return;
           // Every other player lets go of its download, also one that was played before (measured on the live site 2026-12-07: paused videos
           // kept their streams open on the one connection, and the third video pressed waited four seconds and dropped to the small file).
           // Its picture stands in, it remembers its moment, and what it had comes back from the browser's own store.
