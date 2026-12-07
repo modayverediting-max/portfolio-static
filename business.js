@@ -302,7 +302,10 @@
     if (REAL_ESTATE) {
       var fifth = first.cloneNode(true);
       fifth.setAttribute('data-set', 'dubai');
-      third.parentNode.insertBefore(fifth, third);
+      // Later the same day, with a picture of zagros and dubai: «خلي الفيديوهين هذولي هُم في أول القائمة، واحد يمين وواحد يسار».
+      // So the top pair is zagros + dubai, then offplan + villa, then realty.
+      first.parentNode.insertBefore(fifth, first.nextSibling);
+      third.parentNode.insertBefore(fourth, third);
       first.parentNode.classList.add('has-5');
     }
 
