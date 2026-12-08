@@ -710,8 +710,26 @@
         MODES.forEach(function (m) {
           gains[m] = ctx.createGain();
           gains[m].gain.value = m === mode ? 1 : 0;
+          if (m !== 'sfx') { gains[m].connect(master); return; }
+          // HIS ASK 2026-12-08: the sound design louder than the rest, without hurting the ear. The compressor lifts its quiet parts
+          // about 7 dB (its built-in make-up gain) and keeps the loud hits below what they were before.
+          var lift = ctx.createDynamicsCompressor();
+          lift.threshold.value = -18; lift.knee.value = 10; lift.ratio.value = 8; lift.attack.value = 0.002; lift.release.value = 0.2;
+          sfxIn = ctx.createGain();
+          sfxIn.connect(lift);
+          lift.connect(gains[m]);
           gains[m].connect(master);
         });
+      };
+      // He said: «ما يرتفعش الصوت فجأة، يرتفع تدريجيًا». A soft start, then three seconds of climbing.
+      var sfxIn = null, rested = true;
+      var swell = function () {
+        if (!gains || !gains.sfx || mode !== 'sfx') return;
+        var now = ctx.currentTime, g = gains.sfx.gain;
+        g.cancelScheduledValues(now);
+        g.setValueAtTime(0, now);
+        g.linearRampToValueAtTime(0.3, now + 0.4);
+        g.exponentialRampToValueAtTime(1.1, now + 3);
       };
       var silence = function () {
         sources.forEach(function (s) { try { s.stop(); } catch (e) {} });
@@ -736,7 +754,7 @@
           var s = ctx.createBufferSource(), env = ctx.createGain();
           s.buffer = b;
           s.connect(env);
-          env.connect(gains[m]);
+          env.connect(m === 'sfx' ? sfxIn : gains[m]);
           env.gain.setValueAtTime(0, when);
           env.gain.linearRampToValueAtTime(1, when + PIECE_FADE * 2);
           if (!lastOne && to - at > PIECE_FADE * 4) {
@@ -975,12 +993,13 @@
             ], { duration: 760, easing: 'ease-out' });
           }
           if (!gains) return;
-          var now = ctx.currentTime;
+          var now = ctx.currentTime, soft = mode === 'sfx' || (gains.sfx && gains.sfx.gain.value > 0.01);
           MODES.forEach(function (m) {
+            if (m === 'sfx' && mode === 'sfx') { swell(); return; }
             var g = gains[m].gain;
             g.cancelScheduledValues(now);
             g.setValueAtTime(g.value, now);
-            g.linearRampToValueAtTime(m === mode ? 1 : 0, now + 0.03);
+            g.linearRampToValueAtTime(m === mode ? 1 : 0, now + (soft ? 0.5 : 0.03));     // into and out of the sound design: gently
           });
         });
       });
@@ -992,12 +1011,14 @@
         if (stallOver() > 350 && ++stalls >= 2 && lighter()) return;     // a lighter file takes over at the same moment
         ba.classList.remove('is-loading');
         ba.classList.add('is-playing', 'is-started');
+        if (rested) { rested = false; swell(); }     // a start on the sound design climbs too
         if (shakeNext) { shakeNext = false; setTimeout(shakeTabs, 300); }
         sound();
         readyNext();     // it has its picture: on a fast line the others carry on getting ready
       });
       // A pause also ends the loading circle: a second tap while it loads must not leave it spinning over a stopped video
       video.addEventListener('pause', function () {
+        rested = true;
         clearTimeout(slowTimer);
         clearTimeout(circleTimer);
         stallOver();
@@ -1175,7 +1196,7 @@
       whenActive(readyNext);
 
       ba._video = video;
-      ba._state = function () { return { mode: mode, sources: sources.length, ctx: ctx && ctx.state, drift: sources.length ? Math.round((ctx.currentTime - began - video.currentTime) * 1000) : null, level: master ? Math.round(master.gain.value * 100) / 100 : null }; };
+      ba._state = function () { return { mode: mode, sources: sources.length, ctx: ctx && ctx.state, drift: sources.length ? Math.round((ctx.currentTime - began - video.currentTime) * 1000) : null, sfx: gains && gains.sfx ? Math.round(gains.sfx.gain.value * 100) / 100 : null, level: master ? Math.round(master.gain.value * 100) / 100 : null }; };
     });
   })();
 
