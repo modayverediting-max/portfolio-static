@@ -7,7 +7,7 @@
   if (/^#(work|last|bizBaBlock|bizLead)$/.test(location.hash)) { location.replace('real-estate' + location.search + location.hash); return; }
 
   Object.assign(window.TRANSLATIONS_EN = window.TRANSLATIONS_EN || {}, {
-    'gate.lead': 'Let me turn your message into a video that reaches your viewer or your customer.',
+    'gate.lead': 'Let me translate your message to the world.',
     'gate.ask': 'This page is only an introduction. All my work is on your page:',
     'gate.yt_t': 'Are you a YouTuber?',
     'gate.yt_d': 'My work for channels and how we work together<span class="gate-more">, all on your page.</span>',
