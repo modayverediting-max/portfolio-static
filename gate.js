@@ -1,0 +1,75 @@
+/* ========================================
+   Main page (modayver.com): who Khalid is, and the ways into his pages.
+   Runs before i18n.js: it adds this page's English text.
+   ======================================== */
+(function () {
+  // Until 2026-12-30 modayver.com itself was the real-estate page: links to its parts still land there
+  if (/^#(work|last|bizBaBlock|bizLead)$/.test(location.hash)) { location.replace('real-estate' + location.search + location.hash); return; }
+
+  Object.assign(window.TRANSLATIONS_EN = window.TRANSLATIONS_EN || {}, {
+    'gate.name': 'Khalid Modayver',
+    'gate.lead': 'The editor who gets your videos watched to the end.',
+    'gate.ask': 'Choose your page',
+    'gate.yt_t': 'Are you a YouTuber?',
+    'gate.yt_d': 'Editing for your channel videos',
+    'gate.yt_s': 'The YouTubers page',
+    'gate.biz_t': 'Own a business?',
+    'gate.biz_d': 'For your property, store or project',
+    'gate.biz_s': 'The business owners page',
+    'gate.re': 'In real estate? You have your own page',
+    'gate.nav_re': 'Real estate',
+    'gate.f_yt': 'YouTubers',
+    'gate.paths_t': 'A YouTuber or a business owner?',
+    'gate.r1_t': 'For YouTubers',
+    'gate.paths_d': 'Each of you has a page with my work and how we work together.',
+    'gate.r1_d': 'Editing that keeps the viewer from the first second to the end of your video.',
+    'gate.r1_b': 'Motion graphics that explain the idea in seconds',
+    'gate.r2_t': 'For business owners',
+    'gate.r2_d': 'Short videos every month that keep you in front of your customers, whether you sell property, run a store or anything else.',
+    'gate.r2_a': 'You film, and I shape the idea and message of every clip',
+    'gate.r2_b': 'The first version reaches you within 72 hours',
+    'gate.r2_c': 'You approve the video before it goes out',
+    'gate.ab1': 'I am Khalid Benlaifaoui, known as Modayver. A video editor, yes, but for me it is never just arranging scenes: I start from the idea, create the rhythm, and tell the story that words cannot.',
+    'gate.ab2': 'I am not chasing numbers, I am chasing impact: a video that makes the viewer stop, feel, and engage.',
+    'gate.f1_k': 'Full name',
+    'gate.f1_v': 'Khalid Benlaifaoui',
+    'gate.f2_k': 'Known as',
+    'gate.f2_v': 'MODAYVER',
+    'gate.f3_k': 'Experience',
+    'gate.f3_v': 'More than 4 years and more than 400 videos',
+    'gate.f4_k': 'I work with',
+    'gate.f4_v': 'YouTube creators, and business owners, especially in the UAE and the Gulf',
+    'gate.k1': 'Editing',
+    'gate.k2': 'Motion graphics',
+    'gate.k3': 'Sound design',
+    'gate.ads_t': 'And ads I made',
+    'gate.a1': 'Ad video',
+    'gate.a2_n': 'Challenge of Kings',
+    'gate.a2': 'Game ad',
+    'gate.a3_n': 'A gaming PC store',
+    'gate.a3': 'Store ad',
+    'gate.a4_n': 'A trading course',
+    'gate.a4': 'Course editing',
+    'gate.cta_t': 'Have a video in mind?',
+    'gate.cta_d': 'Send me your idea or your channel link, and I will get back to you as soon as I can.',
+    'gate.wa': 'WhatsApp',
+    'gate.tool': 'Need a contract between a client and a freelancer? The <a href="contract">Contract Maker</a> prepares it for you, whether you are the client or the freelancer, free and with no sign-up.'
+  });
+
+  // The phone menu closes when one of its links is pressed
+  var menu = document.getElementById('mobileMenu');
+  if (menu) menu.addEventListener('click', function (e) {
+    if (e.target.closest('a') && menu.classList.contains('open') && window.toggleMobileMenu) toggleMobileMenu();
+  });
+
+  // The clips play only while they are on the screen; with reduced motion the still pictures stay
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); }
+      else e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  [].forEach.call(document.querySelectorAll('.gate-media video'), function (v) { v.muted = true; seen.observe(v); });
+})();
