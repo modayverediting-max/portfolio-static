@@ -7,7 +7,7 @@
   if (/^#(work|last|bizBaBlock|bizLead)$/.test(location.hash)) { location.replace('real-estate' + location.search + location.hash); return; }
 
   Object.assign(window.TRANSLATIONS_EN = window.TRANSLATIONS_EN || {}, {
-    'gate.lead': 'The editor who gets your videos watched to the end.',
+    'gate.lead': 'Let me turn your message into a video that reaches your viewer or your customer.',
     'gate.ask': 'This page is only an introduction. All my work is on your page:',
     'gate.yt_t': 'Are you a YouTuber?',
     'gate.yt_d': 'My work for channels and how we work together<span class="gate-more">, all on your page.</span>',
@@ -18,8 +18,9 @@
     'gate.f_yt': 'YouTubers',
     'gate.paths_t': 'A YouTuber or a property owner?',
     'gate.r1_t': 'For YouTubers',
-    'gate.paths_d': 'This is only a glimpse. Your page has all my work and how we work together.',
-    'gate.r1_d': 'Editing that keeps the viewer from the first second to the end of your video.',
+    'gate.paths_d': 'Open your page to see all my work and how we work together.',
+    'gate.r1_d': 'Editing that grips the viewer from the first second to the last.',
+    'gate.r1_a': 'An opening with the strongest moment of the video',
     'gate.r1_b': 'Motion graphics that explain the idea in seconds',
     'gate.r2_t': 'For real-estate owners',
     'gate.r2_d': 'Videos of your properties that bring you messages from serious buyers.',
@@ -39,18 +40,9 @@
     'gate.k1': 'Editing',
     'gate.k2': 'Motion graphics',
     'gate.k3': 'Sound design',
-    'gate.ads_t': 'And ads I made',
-    'gate.a1': 'Ad video',
-    'gate.a2_n': 'Challenge of Kings',
-    'gate.a2': 'Game ad',
-    'gate.a3_n': 'A gaming PC store',
-    'gate.a3': 'Store ad',
-    'gate.a4_n': 'A trading course',
-    'gate.a4': 'Course editing',
     'gate.cta_t': 'Have a video in mind?',
     'gate.cta_d': 'Send me your idea or your channel link, and I will get back to you as soon as I can.',
-    'gate.wa': 'WhatsApp',
-    'gate.tool': 'Need a contract between a client and a freelancer? The <a href="contract">Contract Maker</a> prepares it for you, whether you are the client or the freelancer, free and with no sign-up.'
+    'gate.wa': 'WhatsApp'
   });
 
   // The phone menu closes when one of its links is pressed

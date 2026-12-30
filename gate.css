@@ -80,7 +80,7 @@
 .gate-hero-grid { display: grid; gap: 44px; }
 .gate-intro { text-align: center; }
 .gate-name { min-width: 0; overflow-wrap: break-word; color: var(--g-on); font-size: clamp(40px, 12.4vw, 64px); font-weight: 800; line-height: 1.25; letter-spacing: 0.01em; }
-.gate-lead { max-width: 24em; margin: 8px auto 0; color: var(--g-on); font-size: 18px; font-weight: 500; line-height: 1.85; text-wrap: balance; }
+.gate-lead { text-wrap: balance; max-width: 24em; margin: 8px auto 0; color: var(--g-on); font-size: 18px; font-weight: 500; line-height: 1.85; text-wrap: balance; }
 .gate-ask { margin-top: 24px; color: var(--g-on); font-size: 16px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
 
 /* The two ways in. Each card asks the visitor who he is.
@@ -247,7 +247,6 @@
 }
 
 /* ---------- Who he worked with. HIS WORDS 2026-12-30: everything here stands in the middle, on every screen ---------- */
-.gate-ads { text-align: center; }
 .gate-chans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
 .gate-chan {
   position: relative; display: grid; justify-items: center; align-content: start; gap: 10px; padding: 20px 6px 16px; text-align: center; border: 1px solid var(--g-line); border-radius: 20px; color: var(--g-ink);
@@ -259,19 +258,12 @@
 .gate-chan small { display: block; color: var(--g-soft); font-size: 13px; font-weight: 500; line-height: 1.6; text-wrap: balance; }
 .gate-chan svg { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; width: 16px; height: 16px; color: var(--g-soft); }
 @media (hover: hover) { .gate-chan:hover { transform: translateY(-3px); border-color: var(--g-accent); } }
-.gate-ads { margin-top: 44px; }
-.gate-ads h3 { color: var(--g-ink); font-size: 19px; font-weight: 800; line-height: 1.5; }
-.gate-ads ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin-top: 18px; list-style: none; }
-.gate-ads li { padding-top: 14px; border-top: 2px solid var(--g-accent); }
-.gate-ads strong { display: block; color: var(--g-ink); font-size: 16.5px; font-weight: 700; line-height: 1.6; }
-.gate-ads small { display: block; color: var(--g-soft); font-size: 14px; font-weight: 500; line-height: 1.6; }
 @media (min-width: 900px) {
   .gate-chans { gap: 20px; }
   .gate-chan { gap: 14px; padding: 28px 18px 24px; }
   .gate-chan img { width: 84px; height: 84px; }
   .gate-chan small { font-size: 15px; }
   .gate-chan svg { inset-block-start: 16px; inset-inline-end: 16px; width: 24px; height: 24px; }
-  .gate-ads ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 }
 
 /* ---------- The last word: the page fades into the footer's blue, with no band ---------- */
@@ -286,8 +278,6 @@
 .gate-btn-line { background: none; color: var(--g-on); }
 .gate-btn svg { width: 22px; height: 22px; }
 .gate-btn.reveal-done:hover { transform: translateY(-3px); }
-.gate-tool { text-wrap: balance; max-width: 36em; margin: 40px auto 0; color: var(--g-on-soft); font-size: 15px; font-weight: 500; line-height: 1.9; }
-.gate-tool a { color: var(--g-on); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
 [data-theme="dark"] .gate-page .site-footer { background: linear-gradient(180deg, #12305E 0%, #18417C 100%); }
 
 /* ---------- Footer: real links ---------- */
