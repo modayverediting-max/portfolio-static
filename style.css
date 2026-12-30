@@ -914,16 +914,6 @@ img {
   font-size: 14px;
 }
 
-/* Ad video half width */
-.ad-video-half {
-  width: 100%;
-}
-@media (min-width: 640px) {
-  .ad-video-half {
-    width: calc(33.333% - 10px);
-  }
-}
-
 /* ========================================
    CTA Section
    ======================================== */

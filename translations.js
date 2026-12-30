@@ -112,16 +112,7 @@ window.TRANSLATIONS_EN = {
   'steps.s4_t': 'You review, then publish',
   'steps.s4_d': 'You send your notes in one batch, I make the changes, and the video reaches you ready to publish.',
 
-  'ads.title': 'Ad videos',
-  'ads.sub': 'Ads I made for companies and projects',
   'ads.re_title': 'Real estate videos',
-  'ads.v1': 'Ad video for Yango Play',
-  'ads.v2_alt': 'Educational course',
-  'ads.v2': 'A trading course with professional editing',
-  'ads.v3': 'Ad for the game "Challenge of Kings"',
-  'ads.v4_alt': 'Ad for a PC store',
-  'ads.v4': 'Ad for a gaming PC build store',
-  'ads.v5': 'Intro video',
 
   'pages.title': 'For business and real-estate owners',
   'pages.sub': 'Choose the page that fits your business',

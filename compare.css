@@ -114,9 +114,7 @@ html[dir="rtl"] .biz-ba-flash { direction: rtl; }
 .biz-ba-pulse svg { width: 34px; height: 34px; fill: currentColor; }
 .biz-ba.is-started:not(.is-playing):not(.is-loading) .biz-ba-play { transition-delay: .55s; }
 
-.home-re-head { padding-top: 64px; }
-.home-re-head .section-subtitle { text-wrap: balance; }
-/* On the YouTube page, under the ads (2026-12-30): three and two like the ads above them; on phones one row to swipe, so the page stays short */
+/* On the YouTube page, (2026-12-30): three and two; on phones one row to swipe, so the page stays short */
 @media (min-width: 1000px) {
   .biz-ba-grid.home-re { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 20px; max-width: 1060px; }
   .biz-ba-grid.home-re > .biz-ba, .biz-ba-grid.home-re.has-5 > .biz-ba:nth-child(5) { grid-column: span 2; width: auto; justify-self: stretch; }
