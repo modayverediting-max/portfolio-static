@@ -114,6 +114,9 @@ html[dir="rtl"] .biz-ba-flash { direction: rtl; }
 .biz-ba-pulse svg { width: 34px; height: 34px; fill: currentColor; }
 .biz-ba.is-started:not(.is-playing):not(.is-loading) .biz-ba-play { transition-delay: .55s; }
 
+/* Its own band, in the blue the work above ends on and «من أنا؟» starts with */
+.home-re-sec { margin-top: -1px; padding-bottom: 40px; background: #3D7EE0; }
+[data-theme="dark"] .home-re-sec { background: #12305E; }
 /* On the YouTube page, (2026-12-30): three and two; on phones one row to swipe, so the page stays short */
 @media (min-width: 1000px) {
   .biz-ba-grid.home-re { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 20px; max-width: 1060px; }

@@ -115,11 +115,7 @@ window.TRANSLATIONS_EN = {
 
   'ads.re_title': 'Real estate videos',
 
-  'pages.title': 'Do you own property?',
-  'pages.sub': 'There is a page just for you, with my real-estate work and how we work together',
   'pages.re_title': 'Real-estate owners',
-  'pages.re_desc': 'Videos of your properties that bring you messages from serious buyers',
-  'pages.open': 'Open the page',
 
   'cta.title': 'Let\'s make your next video one that gets watched to the end',
   'cta.sub': 'Send me your channel link and the idea of your next video, and I will get back to you as soon as I can.',
