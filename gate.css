@@ -80,7 +80,7 @@
 .gate-hero-grid { display: grid; gap: 44px; }
 .gate-intro { text-align: center; }
 .gate-name { min-width: 0; overflow-wrap: break-word; color: var(--g-on); font-size: clamp(40px, 12.4vw, 64px); font-weight: 800; line-height: 1.25; letter-spacing: 0.01em; }
-.gate-lead { text-wrap: balance; max-width: 24em; margin: 8px auto 0; color: var(--g-on); font-size: 18px; font-weight: 500; line-height: 1.85; text-wrap: balance; }
+.gate-lead { max-width: 24em; margin: 8px auto 0; color: var(--g-on); font-size: 18px; font-weight: 500; line-height: 1.85; text-wrap: balance; }
 .gate-ask { margin-top: 24px; color: var(--g-on); font-size: 16px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
 
 /* The two ways in. Each card asks the visitor who he is.
@@ -174,7 +174,7 @@
   .gate-hero-grid { grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 380px); gap: clamp(32px, 5vw, 76px); align-items: center; }
   .gate-intro { text-align: start; }
   .gate-name { font-size: clamp(48px, 6vw, 88px); }
-  .gate-lead { margin-inline: 0; text-wrap: pretty; }
+  .gate-lead { margin-inline: 0; }
   .gate-picks { margin-inline: 0; }
   .gate-figure { width: 100%; margin: 0; }
   .gate-hero { padding-bottom: 96px; }

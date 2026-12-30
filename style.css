@@ -2726,6 +2726,8 @@ section.home-channels {
 }
 
 /* Work: picks up the light blue the channels end on, then white, then back to the blue as before */
+/* A short line under a heading never leaves one word alone on its second row */
+.home-page .section-subtitle { text-wrap: balance; }
 section.home-portfolio { margin-top: -1px; }
 html:not([data-theme="dark"]) section.home-portfolio { background-image: linear-gradient(180deg, #80C2FF 0, #FFFFFF 160px, #3D7EE0 100%); }
 [data-theme="dark"] section.home-portfolio { background-image: linear-gradient(180deg, #0E2142 0, #0A1830 160px, #12305E 100%); }
