@@ -114,10 +114,8 @@ window.TRANSLATIONS_EN = {
 
   'ads.re_title': 'Real estate videos',
 
-  'pages.title': 'For business and real-estate owners',
-  'pages.sub': 'Choose the page that fits your business',
-  'pages.biz_title': 'Business owners',
-  'pages.biz_desc': 'Short videos every month that keep you in front of your customers, so they remember you',
+  'pages.title': 'Do you own property?',
+  'pages.sub': 'There is a page just for you, with my real-estate work and how we work together',
   'pages.re_title': 'Real-estate owners',
   'pages.re_desc': 'Videos of your properties that bring you messages from serious buyers',
   'pages.open': 'Open the page',

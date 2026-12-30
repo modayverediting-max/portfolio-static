@@ -2485,6 +2485,8 @@ html .glass-card.revealed {
   max-width: 860px;
   margin-inline: auto;
 }
+.pages-grid.is-one { max-width: 440px; }
+.page-card .service-desc { text-wrap: balance; }
 a.service-card.page-card {
   display: flex;
   flex-direction: column;
