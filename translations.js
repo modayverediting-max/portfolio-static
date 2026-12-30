@@ -57,7 +57,7 @@ window.TRANSLATIONS_EN = {
   'port.more': 'More of my work',
 
   'vfx.title': 'Visual & sound effects',
-  'vfx.sub': 'Motion graphics designed entirely in After Effects<br>that explain the idea in seconds and pull the viewer through the video',
+  'vfx.sub': 'Motion graphics designed entirely in After Effects<span class="wide-only"><br>that explain the idea in seconds and pull the viewer through the video</span>',
   'vfx.c1_title': 'Lamborghini jump challenge',
   'vfx.c1_desc': 'Motion graphics documenting YouTuber Speed\'s jump over a Lamborghini. A shot like this raises the excitement at the strongest moment of the video.',
   'vfx.c2_title': 'Bike challenge',
@@ -70,7 +70,7 @@ window.TRANSLATIONS_EN = {
   'about.title': 'Who am I?',
   'about.p1': 'I\'m Khalid, known as <span class="highlight">{ MODAYVER }</span>.',
   'about.p2': 'A video editor… yes, but for me it\'s never just arranging scenes. I edit around the idea, create the rhythm, and tell the story that words can\'t.',
-  'about.p3': 'Over a journey of more than 4 years, I\'ve made 400+ videos with over 235 million views. Each one was a canvas — a moment, a feeling… a piece of me. I\'m not chasing numbers; I\'m chasing impact — a video that makes the viewer stop, feel, and engage. This isn\'t just a job… it\'s how I express myself.',
+  'about.p3': '<span class="wide-only">Over a journey of more than 4 years, I\'ve made 400+ videos with over 235 million views. Each one was a canvas — a moment, a feeling… a piece of me. </span>I\'m not chasing numbers; I\'m chasing impact — a video that makes the viewer stop, feel, and engage. This isn\'t just a job… it\'s how I express myself.',
 
   'stats.videos': 'Videos delivered',
   'stats.views': 'Views',

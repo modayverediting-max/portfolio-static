@@ -2811,3 +2811,35 @@ html:not([data-theme="dark"]) .home-cta .cta-subtext { color: #2E4A6B; }
     border-radius: 8px;
   }
 }
+
+/* The phone page, calmer (Khaled 2026-12-30: «لو تدخل على الهاتف وتشوف تحس كأنها زحمة»): less text on one screen, lighter letters, more air.
+   Words inside .wide-only are said elsewhere on the page, so the phone leaves them out */
+@media (max-width: 639.98px) {
+  .wide-only { display: none; }
+  .home-keep { margin-top: 56px; padding: 22px 18px 18px; }
+  .home-keep-legend { gap: 8px 18px; margin-bottom: 14px; }
+  .home-keep-says { margin-top: 16px; }
+  .home-keep-say { font-size: 14px; line-height: 1.85; }
+  .home-keep-note { margin-top: 12px; font-size: 11px; }
+
+  /* The effects stand on the full blue, where white letters read, and their three cards swipe like the real-estate videos */
+  html:not([data-theme="dark"]) section.home-portfolio { background-image: linear-gradient(180deg, #80C2FF 0, #FFFFFF 160px, #FFFFFF 26%, #3D7EE0 58%); }
+  .home-portfolio .vfx-badge { gap: 6px; font-size: clamp(9px, 2.75vw, 11px); white-space: nowrap; }
+  .home-portfolio .vfx-section .grid-3 { display: flex; gap: 14px; margin-inline: calc(50% - 50vw); padding: 8px calc(50vw - 150px) 30px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .home-portfolio .vfx-section .grid-3::-webkit-scrollbar { display: none; }
+  .home-portfolio .vfx-section .vfx-card { flex: 0 0 300px; scroll-snap-align: center; }
+
+  .home-page:not(.gate-page) .about-text p, .home-page:not(.gate-page) .about-text p + p strong { font-weight: 500; line-height: 2; text-wrap: pretty; }
+  .home-page:not(.gate-page) .about-text p + p { margin-top: 18px; }
+
+  /* His three numbers in one row */
+  .home-page:not(.gate-page) .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .home-page:not(.gate-page) .hero-stats .stat-item, .home-page:not(.gate-page) .hero-stats .stat-item:last-child { grid-column: auto; width: auto; max-width: none; min-width: 0; padding: 18px 6px 16px; }
+  .home-page:not(.gate-page) .hero-stats .stat-number { font-size: 24px; }
+  .home-page:not(.gate-page) .hero-stats .stat-label { font-size: 12.5px; }
+
+  /* A problem and its answer: the icon between them only filled the screen */
+  .home-fix { padding: 18px 20px 24px; }
+  .home-fix .service-badge { display: none; }
+  .home-fix .home-fix-say { margin-bottom: 18px; }
+}
