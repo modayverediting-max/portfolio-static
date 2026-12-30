@@ -399,8 +399,10 @@ section.biz-ba-sec { padding: 4px 0 64px; }
    moves. business.js measures the screen height once and gives it here as --ba-vh (1% of it, in px); it changes only when the width does. */
 .biz-ba-frame { --ba-h: min(72vh, 640px); --ba-h: min(calc(var(--ba-vh, 1vh) * 72), 640px); position: relative; direction: ltr; margin: 0 auto; overflow: hidden; border-radius: 18px; background: #0A1830; box-shadow: 0 0 0 1px rgba(255, 255, 255, .85), 0 0 0 8px rgba(255, 255, 255, .28), 0 0 0 9px rgba(255, 255, 255, .6), 0 18px 44px rgba(20, 60, 130, .3); width: min(calc(100% - 18px), calc(var(--ba-h) * .5625)); aspect-ratio: 9 / 16; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* The blur on a switch runs on this frame-sized layer, not on the whole three-frame-wide video, so it stays smooth */
-.biz-ba-stage { position: absolute; inset: 0; overflow: hidden; }
-.biz-ba-video { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; object-fit: fill; transform: translateX(-66.6667%); }
+.biz-ba-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.biz-ba-video { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; object-fit: fill; transform: translateX(-66.6667%); z-index: 1; }
+/* Two pictures in one place (the first seconds, and the full file): the one waiting stays underneath */
+.biz-ba-video.is-behind { z-index: 0; }
 .biz-ba-play { position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgba(255, 255, 255, .94); box-shadow: 0 8px 24px rgba(10, 24, 48, .35); pointer-events: none; transition: opacity .2s ease; }
 .biz-ba-play::after { content: ''; position: absolute; top: 50%; left: 50%; margin: -12px 0 0 -7px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #3D7EE0; }
 .biz-ba.is-playing .biz-ba-play { opacity: 0; }
@@ -408,7 +410,7 @@ section.biz-ba-sec { padding: 4px 0 64px; }
 .biz-ba.is-loading .biz-ba-play::after { top: 12px; left: 12px; width: 44px; height: 44px; margin: 0; box-sizing: border-box; border-style: solid; border-width: 4px; border-color: rgba(255, 255, 255, .3); border-top-color: #fff; border-radius: 50%; animation: bizBaSpin .75s linear infinite; }
 @keyframes bizBaSpin { to { transform: rotate(360deg); } }
 /* A picture of the same three-wide layout, shown until the first play */
-.biz-ba-cover { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; object-fit: fill; transform: translateX(-66.6667%); pointer-events: none; }
+.biz-ba-cover { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; object-fit: fill; transform: translateX(-66.6667%); pointer-events: none; z-index: 2; }
 .biz-ba-cover.is-lite { width: 100%; transform: none !important; background-size: 300% 100% !important; background-position: 100% 0; }
 .biz-ba.is-started .biz-ba-cover { display: none; }
 .biz-ba-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 26px 12px 10px; background: linear-gradient(180deg, transparent, rgba(10, 24, 48, .62)); opacity: 0; pointer-events: none; transition: opacity .2s ease; }

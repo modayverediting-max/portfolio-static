@@ -271,6 +271,8 @@
     var SV = '?s=1', PIECE = 8, PIECE_PAD = 0.1, PIECE_FADE = 0.012;
     var PIECE_MODES = ['before', 'after', 'together', 'sfx'];
     var PIECES = {"talk": 6, "realty": 7, "villa": 9, "offplan": 14, "zagros": 17, "dubai": 13};
+    var LENGTH = {"talk": 43.133, "realty": 48.792, "villa": 64.3, "offplan": 106.433, "zagros": 128.933, "dubai": 96.4};     // seconds: the time bar knows the whole length before the full file is in
+    var SMALL = {"talk": 9.7, "realty": 10.9, "villa": 14.5, "offplan": 23.9, "zagros": 29.1, "dubai": 21.7};     // megabytes of <set>-sm.mp4
     // A few hundred bytes of each cover, inside the page: the frame is never empty while the real picture is on its way
     var TINY = {"talk": "UklGRlABAABXRUJQVlA4IEQBAAAwBwCdASowABwAPxF0s1GsJqSisBqoAYAiCWwAnTLQEAEFwC1e60WMss0i1d6fiiC09vXCQkrQFTO1gmQ6w2fPZAAA2mhnQULt8Ey+LWBt+1oB82SvEtwy0kJc7BYXiKKV4IBOvQ6Z7P+Oo+LM/H0x/RHTgosmzvW30pUQcsCjmM/eOVF08q9ObYLhbzACxJRs4zJuEnsZfcneR0rY93qOFathxxHYmHb7683/qHYzruq+SFQNzqheKtOLwqPJG0a88xUtlsRDwmB/lFZdvs9C6sJZ1wztprR+ABTfLcOOGy9sNWGvCstteH3QhRJbXNMh0AQYBID3C9c+LSvnn5oIasO/prHfIVPRXg9jniLGyKGFJ8YAy3OqqleJnAirmoCdpDeNCQKX5i+0mb2ZGgxJmQnbTdYTp8tEDbYvywXpZegAAAA=", "realty": "UklGRmYBAABXRUJQVlA4IFoBAAAwCACdASowABwAPxF2tFKsJyUiqrgMAYAiCWQAvgOzP1Ps+tY4f9hJURjW1PmvWZgmzIr8m5blf7JCPidoq9Lg1a9frdHm3sDoAAD+T6kTWzHqi+71qpSfVWgsvv1iu3GRdt+2/UBVUBLa1IjdWBVyXD4V2pzDkrjxbTI+hFKxEpltfcaJddqFhfYP7ygclFKnuU/z79wbJ7KqVZ3GUFg3g1Y74f1naXOmwKw1CwVdTvU/+4HJMhsgvzVwIIgRIk7tzaYt84SAhi3pQx01NIUqXldASXA/lBCLFI7FDZvW7oKMSQNmqcLTMsQ+KTLl+McmDJ7ropeh/2ykHM9wDt5v439MWymBUDpE3DOELuGcMTNl7OQkt7Wf2h1EQm3J4DldNbFnfE3JlHPcLnS2Yy52jaO3JP1ZrMEUrNqd7n/36g55rywob+8LdSZhOIrMaKvaDXmMumGXZhAA", "villa": "UklGRlIBAABXRUJQVlA4IEYBAACQBwCdASowABwAPxF+tVOsKCUiqqgBgCIJaACpJ3LpGFARuzNUVVwK4xiMQpRoHYP3vp6h884J/YiXgBKG9XfMUOcaNRAA/sFJUx98lhhglHY5KBqNUWKpVtcBhdBWuZLvn+4ODR7nNEAmjlLjFYE5z3X6S9CU+M4KiFXA4znx79ZDzfPgV4XjxuUlqfR/3chA1krF54EVy7nznRSM6O9njnDJi0uTWO8GLHod5GF2CE4Uy1hM0RFJgjjktkqMH8/Tmhqtmbgzs2DhiXmOX3i5M6OVnWHnAUnJVNGXLrzpKoKz73V8BoXTUTjejqGZ7g8Z6R4jV18d98EjmlFHsQ9RFYNPlFbxf2QOremsXgWqlw1MCzXRjemxu3EI3J/YI6oxN+BYtYxaejEbHaZx/FPp4naOUBSOKS08UnombVQqiU93aZRkAA==", "offplan": "UklGRiYBAABXRUJQVlA4IBoBAABQBgCdASowABwAPxFyrlCsJqQisBVdUYAiCWIAt7wJ7lw+quMCdc7oG4S/MzltDBKsMn0nREExFH+sAAD+xwArO/v/T1bHVVQ97s8Q0JQ4RZVLnzk2gaQbSY5opLn/kXX+CLX9FVX+vWniEUysECPV8qWfIDPw2JzJaaQxfhdelLp/bno98B305zQxPoXf45qJivn6dE27Rk+AjyATH2e5RXQId0cFsNVJyN366DqlnFuWygPJ11Q5kl1vL14Z2ofyODrvJPk4tD/8oiYJMAI1r4Z5wHo3jxRzxr1JbbT4AgOVPdvvLPBzVhJdgW2HSTHOtCuRsiY7mVtzX2XKv9pDiHjSfM6YTrf95pR+clfeD7crhKkKNc8AAAA=", "zagros": "UklGRooBAABXRUJQVlA4IH4BAACQBwCdASowABwAPxF+s1QsKCQjJWzJgCIJZACuT4qGeZ6+siw/JDF/MXBngfhu6K+eVYQ4W4oswzOwuvXZTH1hr5O3mAAA/SJ/ysIMz3S+MHK5dHacr5E33LHsi4n05uzcwfe3V4aCjETnQCMmEomb1HB2VsiuSIN0Tp6UT2fAX9lWHIdsG9MFwzeX0xO6PicJmis73ytfa/4s0Pu7Z333M8nw3k2mtJpq1buJ/wttWEJBhc8JVIVF7NkEAwBs8Vbbfdf+PNDVOAKDLWBtrhmj4c9dYYbr90tc1VSMCeBGdiXLvaLiFsGH11zNYHObtsxZHBFo0KddS6vzt5THey3MTZ4htlH5iDmhETpQ5FsG7P5EePo/KKAP9jO9V5YHFlfWGi9ToQxIt1WlNLdV884l+XGQvodv926pp8ba64wus5m0GClawrrmZMDEtB6TZ/ule5ZrjuiUeEb0+bho5XqxXv1x/nAR9waHjf6rwAnyF4H5IcYaRVj3NSI4aAAA", "dubai": "UklGRpQBAABXRUJQVlA4IIgBAACQCACdASowABwAPxF0sFGsJqSisBqoAYAiCUAYOl5HNW45lVVxjrsDOXTwEvHCn8ETg+e2IQU34nsHzwr8xa1SfopT9Bm9mySxRY78AAD+5zwE+eYkrrakPTs9gJAl3yT/mYGBzslyUI6SDXqYbQgHJCcW05KJlJpMTZRnwrkEH9z6sjcJomsMySS65lCitt0gZBLz2mo0s8pYWTwF0jjYCvVIKGV+y6Y5uIAs2OcFkTpved4nQYJI1NVG4H33BiNe3acWCn8yD0nsu3RRgl4QXu96aZcihy+YTA7zGXW22SkQsihp1ZFHX3TebfdfQOhmLF8njQ+FFFj5F4pfGqjBAXt/oVBVudMTUJtXFYAv/u+0JDQTLJ5n6+uYF2O5K6Z9bsK5K79pTE9nqHaXJFeG9hXplxrypgGqybIn125qWZLiq3F7b8ravYX14sAdfjb7BIMNUSwI7ju/Ukd5ieQ1yQhAt3gVrjE4I6wj5wEcr/9e9tSRbwnf6QHKqdpKUXqAUyf+iM6AAA=="};
 
@@ -310,30 +312,25 @@
     }
 
     var players = [];
-    // HIS ASK 2026-11-26: «الفيديو حمّل، مش لمّا تضغط عليه يقعد يحمّل». Once the page has shown, the players get ready by
-    // themselves, ONE after the other in the order they stand on the page: the sound of the version on screen and the first
-    // seconds of the picture. After the three heads, the other sounds. So pressing any of them starts at once, with no circle.
-    // What is in stays in; a head still on its way gives the line to the player the visitor pressed.
+    // HIS ASK 2026-11-26: «الفيديو حمّل، مش لمّا تضغط عليه يقعد يحمّل», and 2026-12-30: «لما يضغط عليها شخص أول مرة تقعد تدور، زي أنه الإنترنت بطيء».
+    // Once the page has shown, every player gets two small files ready, in the order they stand on the page: its first seconds of picture
+    // (<set>-i.mp4, about 800 KB, kept whole in memory) and its first piece of sound. A press starts from memory; the full file loads behind
+    // it and takes over unseen (see handOver). No big file is touched before a press.
     var nextTimer = 0;
     var readyNext = function () {
       clearTimeout(nextTimer);
       nextTimer = setTimeout(function () {
         if (!active) return;
-        if (players.some(function (p) { return p.holds(); })) return;     // one at a time
-        // A video is playing on a line with nothing to spare: the others wait until it stops
-        // ... except for the small first piece of each one's sound, once the playing video has enough in hand
-        var i, busyOne = players.filter(function (p) { return p.playing(); })[0];
-        var nextSound = function () {
-          for (i = 0; i < players.length; i++) if (players[i].lacksSound()) { players[i].restSounds(); return true; }
-          return false;
+        if (players.some(function (p) { return p.holds(); })) return;     // the pressed player comes first
+        var busyOne = players.filter(function (p) { return p.playing(); })[0];
+        if (busyOne && lineSpeed() < 30 && !busyOne.easy()) return;
+        // One sound and one start at a time, side by side
+        var next = function (lacks, busy, fetchIt) {
+          if (players.some(function (p) { return p[busy](); })) return;
+          for (var i = 0; i < players.length; i++) if (players[i][lacks]()) { players[i][fetchIt](); return; }
         };
-        if (busyOne && lineSpeed() < 30) { if (busyOne.easy()) nextSound(); return; }
-        // HIS REPORT 2026-12-07: «في المقطع الثالث راح يختفي الصوت». In a fresh browser only the first players had their sound ready; the third one
-        // fetched it after the press and played silent for seconds. So: the first player, then EVERY player's first sound, then the pictures.
-        if (players[0] && players[0].waits()) { players[0].prepare(); return; }
-        if (nextSound()) return;
-        // Pictures first, so every player starts at once; then the sound of the version on screen of each; then the other sounds
-        for (i = 0; i < players.length; i++) if (players[i].waits()) { players[i].prepare(); return; }
+        next('lacksSound', 'soundBusy', 'restSounds');
+        next('lacksIntro', 'introBusy', 'fetchIntro');
       }, 80);
     };
     var ctx = null, master = null;
@@ -349,74 +346,81 @@
     };
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var pressedAny = false;
+    var IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     // HIS REPORT 2026-11-25: «الفيديوهات تطوّل لين تشتغل، تقعد دور». Three players fetched three heavy videos and nine
     // sound files at once, so the one the visitor pressed got a third of the line, and the lightest file still needed 5 Mbps.
     // Now ONE player uses the line at a time, the file is chosen by the speed measured on the first sound file, and a
     // small file (-sm, about 1.8 Mbps) starts at once on slow lines.
-    var line = { mbps: 0, bytes: 0, t0: 0, busy: false, tested: false, kept: 0, waiters: [] };
-    try {
-      var keptLine = JSON.parse(localStorage.getItem('modayver-line') || 'null');
-      if (keptLine && Date.now() - keptLine.t < 20 * 60 * 1000) line.kept = keptLine.mbps;
-    } catch (e) {}
-    var lineKnown = function (mbps) {
-      line.mbps = mbps;
-      if (mbps) { try { localStorage.setItem('modayver-line', JSON.stringify({ mbps: Math.round(mbps * 10) / 10, t: Date.now() })); } catch (e) {} }
-      line.waiters.splice(0).forEach(function (f) { f(); });
-    };
-    // The best guess right now, in Mbps; 0 = nothing known yet
-    var lineSpeed = function () {
-      if (line.mbps) return line.mbps;
-      var waited = performance.now() - line.t0;
-      if (line.busy && waited >= 400) return Math.max(0.3, line.bytes * 8 / waited / 1000);
-      var net = navigator.connection;
-      if (net && net.downlink && net.downlink < 9.5) return net.downlink;     // browsers cap this number at 10, so only a low one says something
-      return line.kept || 0;
-    };
-    // Downloads a sound file. The first one of the page is also the speed test: nothing else is on the line then.
-    var download = function (url, signal) {
-      var probe = !line.tested;
-      if (probe) { line.tested = true; line.busy = true; line.bytes = 0; line.t0 = performance.now(); }
-      return fetch(url, signal ? { signal: signal } : undefined).then(function (r) {
-        if (!r.ok) throw new Error('sound ' + r.status);
-        if (!probe || !r.body || !r.body.getReader) return r.arrayBuffer();
-        var reader = r.body.getReader(), parts = [];
-        return (function pump() {
-          return reader.read().then(function (x) {
-            if (x.done) {
-              var all = new Uint8Array(line.bytes), at = 0;
-              parts.forEach(function (p) { all.set(p, at); at += p.length; });
-              return all.buffer;
-            }
-            parts.push(x.value);
-            line.bytes += x.value.length;
-            return pump();
-          });
-        })();
-      }).then(function (data) {
-        if (probe) {
-          var took = Math.max(30, performance.now() - line.t0), cached = false;
-          line.busy = false;
-          try {
-            var entry = performance.getEntriesByName(new URL(url, location.href).href).pop();
-            cached = !!entry && entry.transferSize === 0 && entry.decodedBodySize > 0;
-          } catch (e) {}
-          // A file the browser already had says nothing about the line: keep the last measure, if there is one
-          lineKnown(cached ? line.kept : Math.max(0.3, data.byteLength * 8 / took / 1000));
-        } else if (data.byteLength > 150000) {
-          // The line changes while he is on the page (measured 2026-12-07: an old measure of 11 on a line of 4 chose files too heavy for it):
-          // every later sound piece that really came over the line corrects the measure
+    // MEASURED 2026-12-30: the site's host answers some connections at 5 MB/s and others, from the same place in the same minute, at 80 KB/s,
+    // about one in two. A browser keeps ONE connection per site, so a visitor who drew the slow one saw every video spin. A request without
+    // cookies travels on a second connection of its own. Both are measured first, and what this script fetches takes the faster one.
+    // a = the browser's own connection (the <video> tag can only use this one), b = the second. In Mbps, 0 = not measured.
+    var line = { a: 0, b: 0, asked: null };
+    var CRED = { a: 'same-origin', b: 'omit' };
+    var SLOW = 3;
+    var measure = function (key) {
+      var stopper = window.AbortController ? new AbortController() : null;
+      var got = 0, head = 0, t0 = performance.now(), t1 = 0;
+      var limit = setTimeout(function () { if (stopper) stopper.abort(); }, 1450);     // just before askLine answers: the line is free for the real files then
+      var note = function () {
+        var ms = performance.now() - (t1 || t0);
+        line[key] = Math.max(0.1, (t1 ? got - head : 0) * 8 / Math.max(5, ms) / 1000);
+      };
+      var url = './assets/compare/' + first.getAttribute('data-set') + '-i.mp4' + V + '&line=' + key;
+      return fetch(url, { credentials: CRED[key], cache: 'no-store', headers: { Range: 'bytes=0-249999' }, signal: stopper ? stopper.signal : undefined })
+        .then(function (r) {
+          if (!r.ok) throw new Error('line ' + r.status);
+          if (!r.body || !r.body.getReader) return r.arrayBuffer().then(function (d) { got = d.byteLength; t1 = t0; note(); });
+          var reader = r.body.getReader();
+          return (function pump() {
+            return reader.read().then(function (x) {
+              if (x.done) { note(); return; }
+              got += x.value.length;
+              if (!t1) { t1 = performance.now(); head = got; } else if (performance.now() - t1 > 250) note();
+              return pump();
+            });
+          })();
+        })
+        .then(function () {
+          // The browser's own stamps: a busy page reads the pieces late, and a slow line then looks fast
           try {
             var seen = performance.getEntriesByName(new URL(url, location.href).href).pop();
-            if (seen && seen.transferSize > 0 && seen.duration > 30) {
-              var now = Math.max(0.3, data.byteLength * 8 / seen.duration / 1000);
-              lineKnown(line.mbps ? line.mbps * 0.5 + now * 0.5 : now);
+            if (seen && seen.responseStart && seen.responseEnd > seen.responseStart) line[key] = Math.max(0.1, got * 8 / Math.max(10, seen.responseEnd - seen.responseStart) / 1000);
+          } catch (e) {}
+        })
+        .catch(note)
+        .then(function () { clearTimeout(limit); });
+    };
+    // Answers as soon as one connection has proved good, or after a second and a half with what is known by then
+    var askLine = function () {
+      if (!line.asked) line.asked = new Promise(function (done) {
+        var left = 2, one = function (key) { measure(key).then(function () { if (--left === 0 || line[key] >= SLOW) done(); }); };
+        one('a'); one('b');
+        setTimeout(function () { line.a = line.a || 0.1; line.b = line.b || 0.1; done(); }, 1500);
+      });
+      return line.asked;
+    };
+    var lineSpeed = function () { return line.a; };
+    var bestLine = function () { return line.b > line.a * 1.5 ? 'b' : 'a'; };
+    // Both slow: picture on one, sound on the other, so neither waits for the other
+    var lineFor = function (kind) { return line.a < SLOW && line.b < SLOW ? (kind === 'sound' ? 'b' : 'a') : bestLine(); };
+    var download = function (url, signal, kind) {
+      return askLine().then(function () {
+        var key = lineFor(kind);
+        return fetch(url, { credentials: CRED[key], signal: signal }).then(function (r) {
+          if (!r.ok) throw new Error(kind + ' ' + r.status);
+          return r.arrayBuffer();
+        }).then(function (data) {
+          // The line changes while he is on the page: every piece that really came over it corrects the measure
+          try {
+            var seen = performance.getEntriesByName(new URL(url, location.href).href).pop();
+            // From the request, not from the first byte: a browser holds back the first bytes of an unnamed file type, and slow then looks fast
+            if (data.byteLength > 150000 && seen && seen.transferSize > 0 && seen.requestStart) {
+              line[key] = line[key] * 0.5 + 0.5 * Math.max(0.1, data.byteLength * 8 / Math.max(20, seen.responseEnd - seen.requestStart - 60) / 1000);
             }
           } catch (e) {}
-        }
-        return data;
-      }, function (err) {
-        if (probe) { line.busy = false; line.tested = false; }
-        throw err;
+          return data;
+        });
       });
     };
     // The players sit right under the first screen, so nothing heavy is fetched while the page opens:
@@ -431,7 +435,7 @@
       if (active) return;
       active = true;
       WAKE.forEach(function (n) { window.removeEventListener(n, wake, true); });
-      Promise.all(coversIn).then(function () { waiting.splice(0).forEach(function (f) { f(); }); });
+      Promise.all(coversIn).then(function () { askLine(); waiting.splice(0).forEach(function (f) { f(); }); });
     };
     WAKE.forEach(function (n) { window.addEventListener(n, wake, { capture: true, passive: true }); });
     // ... and by itself a moment after the page has finished showing, so the videos are ready before anyone presses them
@@ -468,7 +472,7 @@
       document.body.appendChild(debugBox);
       setInterval(function () {
         var shown = Array.prototype.filter.call(document.querySelectorAll('.biz-ba-cover'), function (c) { return c.complete && c.naturalWidth; }).length;
-        debugBox.textContent = 'line ' + (line.mbps ? line.mbps.toFixed(1) + 'Mbps' : '?') + ' | pictures ' + shown + '/4 | active ' + active +
+        debugBox.textContent = 'line ' + line.a.toFixed(1) + ' / ' + line.b.toFixed(1) + 'Mbps' + ' | pictures ' + shown + '/4 | active ' + active +
           ' | ' + navigator.userAgent.replace(/^.*?\(([^;)]*).*?(CriOS|FxiOS|Instagram|Version)\/?([\d.]*).*$/, '$1 $2 $3') + '\n' + debugRows.map(function (f) { return f(); }).join('\n');
       }, 500);
     }
@@ -500,7 +504,23 @@
       }
       var base = './assets/compare/' + set;
       var frame = ba.querySelector('.biz-ba-frame');
-      var video = ba.querySelector('.biz-ba-video');
+      // Two picture elements in the same place: «mainEl» plays the full file, «introEl» the first seconds that wait in memory.
+      // «video» is the one on screen now, and it is the clock for the sound and the time bar.
+      var mainEl = ba.querySelector('.biz-ba-video');
+      var introEl = mainEl.cloneNode(false);
+      introEl.classList.add('is-behind');
+      mainEl.parentNode.insertBefore(introEl, mainEl);
+      var video = mainEl;
+      var show = function (el) {
+        video = el;
+        introEl.classList.toggle('is-behind', el !== introEl);
+        mainEl.classList.toggle('is-behind', el !== mainEl);
+      };
+      // Listens to the one on screen only
+      var on = function (type, f) {
+        [mainEl, introEl].forEach(function (el) { el.addEventListener(type, function (e) { if (el === video) f(e); }); });
+      };
+      var length = function () { return mainEl.duration || LENGTH[set] || 0; };
       var seek = ba.querySelector('.biz-ba-seek');
       var time = ba.querySelector('.biz-ba-time');
       var tabs = ba.querySelectorAll('.biz-ba-tab');
@@ -521,8 +541,8 @@
       var playPause = function () {
         leftPlaying = false;
         // While it only warms up (iPhones), it counts as paused: the first tap must start it, not stop it
-        var resume = video.paused || !wanted;
-        if (resume) start(); else video.pause();
+        var resume = !wanted || (video.paused && !starting);
+        if (resume) start(); else stopIt();
         pulse(resume);
       };
       var pill = ba.querySelector('.biz-ba-pill');
@@ -619,8 +639,9 @@
 
       // Full quality where the device AND the line can take it, then the light file, then the small one that starts at once on a slow line
       var stage = ba.querySelector('.biz-ba-stage');
-      var top = '', picked = null, stalls = 0, wanted = false, prepared = false, shakeNext = false, slowTimer = 0;
-      var headReady = false, healed = 0, resumeAt = 0, headTimer = 0, restBusy = false, restTries = 0, circleTimer = 0, soundsTried = false;
+      var top = '', picked = null, stalls = 0, wanted = false, starting = false, shakeNext = false, slowTimer = 0;
+      var healed = 0, resumeAt = 0, restBusy = false, restTries = 0, circleTimer = 0, soundsTried = false;
+      var srcTurn = 0, grab = null, grabbed = 0;     // grabbed: how much of the whole-file fetch is in, 0 to 1
       var file = '';
       var smooth = function (codecs, width, height, bitrate) {
         return navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="' + codecs + '"', width: width, height: height, bitrate: bitrate, framerate: 30 } })
@@ -635,32 +656,59 @@
           return smooth('avc1.640033', 2700, 1600, 9000000).then(function (ok) { return ok ? '-hd' : ''; });
         });
       };
-      // The best file this LINE carries without stopping: a file needs about one and a half times its own rate (8, 5 and 1.8 Mbps)
+      // The best file this LINE carries without stopping: a file needs about one and a half times its own rate (8, 5, 1.8 and 0.5 Mbps)
       var forLine = function () {
         var net = navigator.connection, mbps = lineSpeed();
-        if (net && (net.saveData || /(^|-)(2g|3g)$/.test(net.effectiveType || ''))) return '-sm';
-        if (!mbps) return '';
+        if (net && (net.saveData || /(^|-)(2g|3g)$/.test(net.effectiveType || ''))) return '-xs';
+        if (viaSecond()) return SMALL[set] * 8 / line.b <= 5 ? '-sm' : '-xs';
         if (mbps >= 12) return top;
-        return mbps >= 6.5 ? '' : '-sm';
+        return mbps >= 6.5 ? '' : mbps >= SLOW ? '-sm' : '-xs';
       };
+      // The browser's own connection is the slow one and the second is good: the file is fetched whole over the second, while the intro plays
+      var viaSecond = function () { return video === introEl && line.a < SLOW && line.b >= 8; };
+      var drop = function () { srcTurn++; if (grab) { grab.abort(); grab = null; } };
+      // Resolves when the address is set
       var setFile = function (suffix) {
+        drop();
         file = suffix;
-        // The page's video tag asks for nothing by itself (preload none). From here on it must fetch: a player pressed before it
-        // was made ready, and then moved to a lighter file, waited forever for a first byte that was never asked for.
-        video.preload = 'auto';
-        video.src = base + suffix + '.mp4' + V;
-        if (resumeAt) video.addEventListener('loadedmetadata', function once() {
-          video.removeEventListener('loadedmetadata', once);
-          if (resumeAt) video.currentTime = resumeAt;
-          resumeAt = 0;
-        });
+        var turn = srcTurn, direct = base + suffix + '.mp4' + V;
+        var put = function (url) {
+          if (turn !== srcTurn) return;
+          grab = null;
+          // The page's video tag asks for nothing by itself (preload none). From here on it must fetch.
+          mainEl.preload = 'auto';
+          mainEl.src = url;
+          if (resumeAt) mainEl.addEventListener('loadedmetadata', function once() {
+            mainEl.removeEventListener('loadedmetadata', once);
+            if (resumeAt) mainEl.currentTime = resumeAt;
+            resumeAt = 0;
+          });
+        };
+        if (!viaSecond() || !window.AbortController) { put(direct); return Promise.resolve(); }
+        grab = new AbortController();
+        grabbed = 0;
+        return fetch(direct, { credentials: CRED.b, signal: grab.signal }).then(function (r) {
+          if (!r.ok) throw new Error('video ' + r.status);
+          var all = +r.headers.get('content-length') || 0;
+          if (!all || !r.body || !r.body.getReader) return r.blob();
+          var reader = r.body.getReader(), parts = [], got = 0;
+          return (function pump() {
+            return reader.read().then(function (x) {
+              if (x.done) return new Blob(parts, { type: 'video/mp4' });
+              parts.push(x.value);
+              got += x.value.length;
+              if (turn === srcTurn) grabbed = got / all;
+              return pump();
+            });
+          })();
+        }).then(function (b) { put(URL.createObjectURL(b)); }, function (e) { if (!e || e.name !== 'AbortError') put(direct); });
       };
       var pick = function () {
         if (picked) return picked;
         var mine = picked = bestFile().then(function (suffix) {
           if (picked !== mine) return;     // meanwhile this player gave the line to another one
           top = suffix;
-          setFile(forLine());
+          return setFile(forLine());
         });
         return picked;
       };
@@ -670,29 +718,32 @@
         clearTimeout(slowTimer);
         slowTimer = setTimeout(function () {
           if (!wanted || !ba.classList.contains('is-loading')) return;
+          if (grab && grabbed > 0.5) { armWatch(); return; }     // nearly in: a new file would only start over
           if (lighter()) return;
-          if (video.error || video.networkState === 3) useFile(file);
+          if (mainEl.error || mainEl.networkState === 3) useFile(file);
           else armWatch();
         }, 3500);
       };
       var useFile = function (suffix) {
-        var at = video.currentTime, running = !video.paused || wanted;
-        setFile(suffix);
-        video.addEventListener('loadedmetadata', function once() {
-          video.removeEventListener('loadedmetadata', once);
-          video.currentTime = at;
-          if (running) video.play().catch(function () {});
+        if (video === introEl) { setFile(suffix).then(handOver); if (introEl.ended) armWatch(); return; }     // it waits behind the intro: nothing to carry over
+        var at = resumeAt || video.currentTime, running = !video.paused || wanted;
+        resumeAt = 0;
+        mainEl.addEventListener('loadedmetadata', function once() {
+          mainEl.removeEventListener('loadedmetadata', once);
+          mainEl.currentTime = at;
+          if (running && wanted) mainEl.play().catch(function () {});
         });
+        setFile(suffix);
         if (running) { ba.classList.add('is-loading'); armWatch(); }
       };
       // One step down at the same moment: full quality, then light, then small
       var lighter = function () {
-        if (file === '-sm') return false;
+        if (file === '-xs') return false;
         stalls = 0;
-        useFile(file === '' ? '-sm' : '');
+        useFile(file === '-sm' ? '-xs' : file === '' ? '-sm' : '');
         return true;
       };
-      video.addEventListener('error', function () {
+      mainEl.addEventListener('error', function () {
         if (!picked) return;     // its download was stopped on purpose
         if (file === '-hevc') useFile('-hd');
         else if (!lighter()) ba.classList.remove('is-loading');     // nothing lighter left: no endless spinner, the next tap tries again
@@ -707,7 +758,7 @@
         stalledAt = 0;
         return lasted;
       };
-      video.addEventListener('waiting', function () {
+      on('waiting', function () {
         // The circle shows only for a stop that lasts: a blink must not look like a slow line
         clearTimeout(circleTimer);
         circleTimer = setTimeout(function () {
@@ -753,7 +804,7 @@
         sources = [];
         placed = {};
       };
-      var pieceNow = function () { return Math.max(0, Math.min(PIECES[set] - 1, Math.floor((video.currentTime || 0) / PIECE))); };
+      var pieceNow = function () { return Math.max(0, Math.min(PIECES[set] - 1, Math.floor((resumeAt || video.currentTime || 0) / PIECE))); };
       // Puts one piece on the sound clock, all its versions together (the tab that is on decides which one is heard). Two pieces
       // overlap for a blink at their border, one fading into the other, so the border is not heard.
       var place = function (k) {
@@ -797,7 +848,7 @@
       var fetchPiece = function (k) {
         if (jobs[k]) return jobs[k];
         if (!stop && window.AbortController) stop = new AbortController();
-        var job = jobs[k] = download(base + '-s' + k + '.bin' + SV, stop && stop.signal)
+        var job = jobs[k] = download(base + '-s' + k + '.bin' + SV, stop ? stop.signal : undefined, 'sound')
           .then(function (data) {
             var head = new DataView(data), same = {}, got = {};
             return Promise.all(MODES.map(function (m) {
@@ -821,9 +872,10 @@
           });
         return job;
       };
-      // Seconds of picture already in, ahead of this moment
+      // Seconds of the full picture already in, ahead of this moment (while the intro plays: ahead of where it will take over)
       var inHand = function () {
-        for (var i = 0; i < video.buffered.length; i++) if (video.buffered.start(i) <= video.currentTime + 0.1 && video.buffered.end(i) > video.currentTime) return video.buffered.end(i) - video.currentTime;
+        var b = mainEl.buffered, at = mainEl.currentTime;
+        for (var i = 0; i < b.length; i++) if (b.start(i) <= at + 0.1 && b.end(i) > at) return b.end(i) - at;
         return 0;
       };
       // While it plays: the piece being heard and the next three are always in, one download at a time; old ones leave the memory
@@ -858,22 +910,88 @@
         return here;
       };
 
-      // The first seconds of the picture are in: enough for an instant start. The browser stops fetching here (preload back to
-      // metadata; measured: 3 to 7 seconds stay ready, instead of 14 to 18), and the rest comes when the video is played.
-      var headIn = function () {
-        if (headReady || !prepared) return;
-        headReady = true;
-        clearTimeout(headTimer);
-        if (!wanted) video.preload = 'metadata';
-        readyNext();
+      // The first seconds, whole, in memory. Fetched once; a failed fetch gives null and the full file is played directly.
+      var introUrl = '', introJob = null, introStop = null, introTries = 0;
+      var getIntro = function () {
+        if (introJob) return introJob;
+        introTries++;
+        introStop = window.AbortController ? new AbortController() : null;
+        var job = introJob = download(base + '-i.mp4' + V, introStop ? introStop.signal : undefined, 'picture').then(function (data) {
+          introStop = null;
+          introUrl = URL.createObjectURL(new Blob([data], { type: 'video/mp4' }));
+          introEl.preload = 'auto';
+          introEl.src = introUrl;
+          return introUrl;
+        }).catch(function () {
+          introStop = null;
+          if (introJob === job) introJob = null;
+          return '';
+        });
+        return job;
       };
-      var headCheck = function () {
-        if (headReady || !prepared || wanted) return;
-        var end = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
-        if (video.readyState >= 3 && end >= 3) headIn();
+      // From the intro to the full file, unseen: the full file waits, paused, on a moment a little ahead, and starts when the intro gets there.
+      // On a slow line that moment is the end of the intro, so it has all of the intro's time to load.
+      var handTimer = 0;
+      var handOver = function () {
+        clearInterval(handTimer);
+        var aim = -1, warmed = false, crossing = false;
+        handTimer = setInterval(function () {
+          if (video !== introEl) { clearInterval(handTimer); return; }
+          if (!wanted || !mainEl.getAttribute('src') || crossing) return;
+          var end = introEl.duration || PIECE, now = introEl.currentTime;
+          // iPhones fetch nothing until a video has played. This one has no sound, so it may start by itself behind the intro.
+          if (IOS && !warmed) { warmed = true; mainEl.play().catch(function () {}); return; }
+          if (mainEl.readyState < 1 || mainEl.seeking) return;
+          if (aim < 0) { aim = lineSpeed() >= 12 || mainEl.src.indexOf('blob:') === 0 ? Math.min(now + 0.8, end - 0.12) : end - 0.12; mainEl.currentTime = aim; return; }
+          if (mainEl.readyState < 3) return;
+          if (!mainEl.paused) { mainEl.pause(); mainEl.currentTime = aim; return; }
+          if (introEl.paused && !introEl.ended) return;
+          if (now < aim - 0.04) return;
+          if (now > aim + 0.12 && now < end - 0.5) { aim = Math.min(now + 1.5, end - 0.12); mainEl.currentTime = aim; return; }     // it was late: the next meeting point
+          if (inHand() < 1 && mainEl.readyState < 4) return;
+          crossing = true;
+          var over = function () {
+            if (!crossing) return;
+            crossing = false;
+            clearInterval(handTimer);
+            if (!wanted || video !== introEl) { mainEl.pause(); return; }
+            show(mainEl);
+            introEl.pause();
+            if (!ba.classList.contains('is-playing')) nowPlaying(); else tickOn();
+            readyNext();
+          };
+          mainEl.addEventListener('playing', function once() {
+            mainEl.removeEventListener('playing', once);
+            if (mainEl.requestVideoFrameCallback) { mainEl.requestVideoFrameCallback(over); setTimeout(over, 120); } else setTimeout(over, 30);
+          });
+          mainEl.play().catch(function () { crossing = false; });
+        }, 30);
       };
-      video.addEventListener('progress', headCheck);
-      video.addEventListener('canplaythrough', headCheck);
+      // The full file takes the screen at a moment the intro does not hold
+      var toMain = function (at) {
+        introEl.pause();
+        clearInterval(handTimer);
+        show(mainEl);
+        if (mainEl.readyState >= 1) { resumeAt = 0; mainEl.currentTime = at; } else resumeAt = at;
+      };
+      var goTo = function (at) {
+        if (video === introEl) {
+          if (at < (introEl.duration || 0) - 0.6) { introEl.currentTime = at; if (picked) handOver(); return; }
+          var run = wanted && (!introEl.paused || introEl.ended);
+          toMain(at);
+          if (run) playMain();
+          return;
+        }
+        if (mainEl.readyState >= 1) mainEl.currentTime = at; else resumeAt = at;
+      };
+      // The intro is over and the full file is not in yet: the circle, and no sound running ahead of the picture
+      var introOver = function () {
+        silence();
+        ba.classList.remove('is-playing');
+        if (!wanted) return;
+        ba.classList.add('is-loading');
+        armWatch();
+      };
       // The first piece of this player's sound (every version is in it), once every picture is ready
       var restSounds = function () {
         restBusy = true;
@@ -886,46 +1004,43 @@
         });
       };
       var player = {
-        pause: function () { leftPlaying = false; video.pause(); },
-        // Is this player fetching right now? Its head or its sounds on the way, or pressed and still without a picture
+        pause: function () { leftPlaying = false; if (wanted) stopIt(); },
+        // Pressed, and its picture or its sound still on the way: nothing else is fetched until it runs
         holds: function () {
-          if (restBusy || (prepared && !headReady && !ba.classList.contains('is-started'))) return true;
-          // The pressed player comes first: until its picture shows AND its three sounds are in, nothing else is fetched
-          // (2026-11-26: the others getting ready kept its «قبل» / «بعد» sound waiting for five seconds)
+          if (starting) return true;
           return wanted && !video.paused && (!ba.classList.contains('is-playing') || (!soundsTried && !pieces[pieceNow()]));
         },
         playing: function () { return wanted && !video.paused; },
-        easy: function () { return !!pieces[pieceNow()] && (inHand() >= 6 || (video.duration && inHand() >= video.duration - video.currentTime - 0.5)); },
-        // Gives the line to the player the visitor pressed: one whose head is still on its way stops downloading
+        easy: function () { return !!pieces[pieceNow()] && (inHand() >= 6 || (length() && inHand() >= length() - mainEl.currentTime - 0.5)); },
+        // Gives the line to the player the visitor pressed
         release: function () {
           if (stop) { stop.abort(); stop = null; }
+          if (introStop) { introStop.abort(); introStop = null; introJob = null; introTries--; }
           for (var i = 0; i < jobs.length; i++) if (!pieces[i]) jobs[i] = null;
-          // One that has finished fetching for now keeps what it has: it starts at once when its turn comes
-          if ((headReady || ba.classList.contains('is-started')) && video.networkState !== 2) return;
-          // Every other player lets go of its download, also one that was played before (measured on the live site 2026-12-07: paused videos
-          // kept their streams open on the one connection, and the third video pressed waited four seconds and dropped to the small file).
-          // Its picture stands in, it remembers its moment, and what it had comes back from the browser's own store.
-          if (ba.classList.contains('is-started')) {
-            resumeAt = video.ended ? 0 : video.currentTime;
-            ba.classList.remove('is-started', 'is-playing');
-          }
-          headReady = false;
-          prepared = false;
           wanted = false;
-          clearTimeout(headTimer);
+          starting = false;
           clearTimeout(slowTimer);
           clearTimeout(circleTimer);
           ba.classList.remove('is-loading');
-          if (picked) {
-            picked = null;
-            file = '';
-            video.removeAttribute('src');
-            video.load();
+          // One that has finished fetching for now keeps what it has: it starts at once when its turn comes
+          if (!grab && mainEl.networkState !== 2) return;
+          // Every other player lets go of its download, also one that was played before (measured on the live site 2026-12-07: paused videos
+          // kept their streams open on the one connection, and the third video pressed waited four seconds and dropped to the small file).
+          // Its picture stands in, it remembers its moment, and what it had comes back from the browser's own store.
+          if (video === mainEl && ba.classList.contains('is-started')) {
+            resumeAt = video.ended ? 0 : video.currentTime;
+            ba.classList.remove('is-started', 'is-playing');
           }
+          drop();
+          picked = null;
+          file = '';
+          mainEl.removeAttribute('src');
+          mainEl.load();
         },
-        // Not ready yet
-        waits: function () { return !prepared && !ba.classList.contains('is-started'); },
-        prepare: function () { prepare(); },
+        soundBusy: function () { return restBusy; },
+        introBusy: function () { return !!introStop; },
+        lacksIntro: function () { return !introJob && introTries < 3 && !ba.classList.contains('is-started'); },
+        fetchIntro: function () { getIntro().then(readyNext); },
         lacksSound: function () {
           if (restTries >= 40) return false;
           return !pieces[pieceNow()];
@@ -936,19 +1051,39 @@
       var lastErr = '';
       if (DEBUG) debugRows.push(function () {
         var b = video.buffered.length ? video.buffered.end(video.buffered.length - 1) : 0;
-        return set + ' ' + (video.currentSrc || '-').split('/').pop().split('?')[0] + ' rs' + video.readyState + ' ns' + video.networkState +
+        return set + (introUrl ? ' i' : ' -') + (video === introEl ? '*' : '') + ' ' + file + (mainEl.src.indexOf('blob:') === 0 ? ' b' : '') + ' rs' + video.readyState + ' ns' + video.networkState +
           ' t' + video.currentTime.toFixed(1) + ' buf' + b.toFixed(1) + (video.paused ? ' paused' : ' run') + (wanted ? ' W' : '') +
           (ba.classList.contains('is-playing') ? ' P' : '') + (ba.classList.contains('is-loading') ? ' L' : '') +
           (video.error ? ' err' + video.error.code : '') + (stalls ? ' st' + stalls : '') + (lastErr ? ' ' + lastErr : '');
       });
 
+      var failed = function (err) { if (err && err.name === 'AbortError') return; console.warn(err);     // stopped or replaced on purpose is no failure
+        lastErr = err && err.name; starting = false; ba.classList.remove('is-loading'); };
+      var playMain = function () {
+        show(mainEl);
+        pick().then(function () {
+          if (!wanted || video !== mainEl) return;
+          if (mainEl.error) mainEl.load();     // a failed load gets a fresh try
+          if (mainEl.ended) mainEl.currentTime = 0;
+          mainEl.play().catch(failed);
+          armWatch();     // a slow line: still no picture after three and a half seconds, and the next lighter file takes over
+        });
+      };
+      var stopIt = function () {
+        var idle = video.paused;
+        wanted = false;
+        starting = false;
+        clearTimeout(circleTimer);
+        clearTimeout(slowTimer);
+        ba.classList.remove('is-loading');
+        if (!idle) video.pause();
+      };
       var start = function () {
         audioContext();
         keepAwake.play().catch(function () {});
-        wanted = true;
-        prepared = true;
-        video.preload = 'auto';     // a head that was waiting carries on loading from where it stopped
         players.forEach(function (p) { if (p !== player) { p.pause(); p.release(); } });
+        wanted = true;
+        starting = true;
         shakeNext = true;
         // The loading circle shows only if the picture is not there within a quarter of a second: a ready video starts with no circle
         clearTimeout(circleTimer);
@@ -956,24 +1091,28 @@
           if (wanted && !ba.classList.contains('is-playing')) ba.classList.add('is-loading');
         }, 260);
         var soundReady = load();
-        // Pressed before the line was measured? The moment it is known, and while there is still no picture, the right file takes over
-        if (!line.mbps) line.waiters.push(function () {
-          if (!wanted || !picked) return;
-          picked.then(function () {
-            var right = forLine();
-            if (picked && right !== file && !ba.classList.contains('is-started')) useFile(right);
-          });
-        });
-        // A picture that is ready starts at once and its sound joins the moment it is in. A picture still on its way
-        // gives the sound half a second, so the two start together when they can.
-        // 2026-12-07: a picture without its sound looks broken, so a sound still on its way is waited for, up to three seconds.
+        // A picture that is ready starts at once with its sound. 2026-12-07: a picture without its sound looks broken, so a sound still
+        // on its way is waited for, up to three seconds.
         var patience = pieces[pieceNow()] ? 0 : 3000;
-        Promise.all([pick(), Promise.race([soundReady, new Promise(function (go) { setTimeout(go, patience); })])]).then(function () {
+        var sounds = patience ? Promise.race([soundReady, new Promise(function (go) { setTimeout(go, patience); })]) : Promise.resolve();
+        var atStart = video === mainEl && !resumeAt && !mainEl.currentTime && !ba.classList.contains('is-started');
+        var withIntro = function (url) {
+          if (!url) { if (wanted && video === mainEl) sounds.then(function () { if (wanted) playMain(); }); return; }
+          sounds.then(function () {
+            if (!wanted) return;
+            show(introEl);
+            introEl.play().catch(failed);
+            pick().then(function () { if (wanted) handOver(); });
+          });
+        };
+        if (video === introEl) { if (introEl.ended) { toMain(introEl.duration); playMain(); } else withIntro(introUrl); return; }
+        if (atStart && introUrl) { withIntro(introUrl); return; }
+        askLine().then(function () {
           if (!wanted) return;
-          if (video.error) video.load();     // a failed load gets a fresh try
-          if (video.ended) video.currentTime = 0;
-          video.play().catch(function (err) { console.warn(err); lastErr = err && err.name; ba.classList.remove('is-loading'); });
-          armWatch();     // a slow line: still no picture after three and a half seconds, and the next lighter file takes over
+          // Not in memory yet: a good line brings it in a blink; on a slow one the lightest file starts sooner by streaming
+          if (atStart && line[bestLine()] >= SLOW) { getIntro().then(withIntro); return; }
+          if (video === mainEl) pick();     // the picture loads while the sound does
+          sounds.then(function () { if (wanted) playMain(); });
         });
       };
 
@@ -997,8 +1136,7 @@
           });
           placePill();
           ba.classList.toggle('is-sfx', mode === 'sfx');
-          video.style.transform ='translateX(-' + (PANE[mode] * 100 / 3).toFixed(4) + '%)';
-          cover.style.transform = video.style.transform;
+          mainEl.style.transform = introEl.style.transform = cover.style.transform = 'translateX(-' + (PANE[mode] * 100 / 3).toFixed(4) + '%)';
           wholeCover();
           if (!calm && stage.animate) {
             stage.animate([{ filter: 'blur(16px) brightness(1.3)' }, { filter: 'blur(0) brightness(1)' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
@@ -1022,8 +1160,9 @@
         });
       });
 
-      video.addEventListener('playing', function () {
-        if (!wanted) { video.pause(); if (!resumeAt) video.currentTime = 0; headIn(); return; }     // it was only warming up
+      var nowPlaying = function () {
+        if (!wanted) { video.pause(); return; }
+        starting = false;
         clearTimeout(slowTimer);
         clearTimeout(circleTimer);
         if (stallOver() > 350 && ++stalls >= 2 && lighter()) return;     // a lighter file takes over at the same moment
@@ -1032,10 +1171,13 @@
         if (rested) { rested = false; swell(); }     // a start on the sound design climbs too
         if (shakeNext) { shakeNext = false; setTimeout(shakeTabs, 300); }
         sound();
+        tickOn();
         readyNext();     // it has its picture: on a fast line the others carry on getting ready
-      });
+      };
+      on('playing', nowPlaying);
       // A pause also ends the loading circle: a second tap while it loads must not leave it spinning over a stopped video
-      video.addEventListener('pause', function () {
+      on('pause', function () {
+        if (video === introEl && introEl.ended) { introOver(); return; }
         rested = true;
         clearTimeout(slowTimer);
         clearTimeout(circleTimer);
@@ -1044,33 +1186,32 @@
         silence();
         if (ba.classList.contains('is-started')) readyNext();     // the line is free: the next one on screen gets ready
       });
-      video.addEventListener('waiting', silence);
-      video.addEventListener('seeking', silence);
-      video.addEventListener('seeked', function () { if (video.readyState >= 3) clearTimeout(circleTimer); sound(); });
-      video.addEventListener('ended', function () { ba.classList.remove('is-playing'); silence(); setTimeout(function () { shakeTabs(true); }, 300); });
+      on('waiting', silence);
+      on('seeking', silence);
+      on('seeked', function () { if (video.readyState >= 3) clearTimeout(circleTimer); sound(); });
+      on('ended', function () { if (video === introEl) return; ba.classList.remove('is-playing'); silence(); setTimeout(function () { shakeTabs(true); }, 300); });
       var tip = ba.querySelector('.biz-ba-tip');
       var lastSeek = 0, ticking = false;
       var paint = function () {
-        if (scrubbing || !video.duration) return;
-        var part = video.currentTime / video.duration;
+        if (scrubbing || !length() || resumeAt) return;
+        var part = video.currentTime / length();
         seek.value = Math.round(part * 1000);
         seek.style.setProperty('--p', (part * 100).toFixed(2) + '%');
-        time.textContent = clock(video.currentTime) + ' / ' + clock(video.duration);
+        time.textContent = clock(video.currentTime) + ' / ' + clock(length());
       };
       var showLoaded = function () {
-        if (!video.duration || !video.buffered.length) return;
-        seek.style.setProperty('--b', (video.buffered.end(video.buffered.length - 1) / video.duration * 100).toFixed(1) + '%');
+        var b = mainEl.buffered.length ? mainEl.buffered : video.buffered;
+        if (!length() || !b.length) return;
+        seek.style.setProperty('--b', (b.end(b.length - 1) / length() * 100).toFixed(1) + '%');
       };
       var tick = function () {
         paint();
         if (!video.paused && !video.ended) requestAnimationFrame(tick); else ticking = false;
       };
-      video.addEventListener('playing', function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(tick); }
-      });
-      video.addEventListener('progress', showLoaded);
-      video.addEventListener('loadedmetadata', paint);
-      video.addEventListener('timeupdate', function () {
+      var tickOn = function () { if (!ticking) { ticking = true; requestAnimationFrame(tick); } };
+      mainEl.addEventListener('progress', showLoaded);
+      on('loadedmetadata', paint);
+      on('timeupdate', function () {
         showLoaded();
         paint();
         // The two clocks can slowly part; bring the sound back when they do
@@ -1085,19 +1226,19 @@
         if (!scrubbing) return;
         scrubbing = false;
         ba.classList.remove('is-scrub');
-        if (video.duration) video.currentTime = seek.value / 1000 * video.duration;
+        if (length()) goTo(seek.value / 1000 * length());
       };
       seek.addEventListener('pointerdown', beginScrub);
       seek.addEventListener('input', function () {
         if (!scrubbing) beginScrub();
         var part = seek.value / 1000;
-        var at = part * (video.duration || 0);
+        var at = part * length();
         seek.style.setProperty('--p', (part * 100).toFixed(2) + '%');
-        time.textContent = clock(at) + ' / ' + clock(video.duration);
+        time.textContent = clock(at) + ' / ' + clock(length());
         tip.textContent = clock(at);
         tip.style.left = Math.min(frame.clientWidth - 30, Math.max(30, 12 + (frame.clientWidth - 24) * part)) + 'px';
         var now = Date.now();
-        if (video.duration && now - lastSeek > 90) { lastSeek = now; video.currentTime = at; }
+        if (video === mainEl && mainEl.readyState >= 1 && now - lastSeek > 90) { lastSeek = now; mainEl.currentTime = at; }
       });
       seek.addEventListener('change', endScrub);
       window.addEventListener('pointerup', endScrub);
@@ -1139,8 +1280,8 @@
       ba.addEventListener('pointermove', function (e) {
         if (e.pointerType === 'mouse' && ba.classList.contains('is-full')) { movedAt = Date.now(); wake(); }
       });
-      video.addEventListener('playing', hideSoon);
-      video.addEventListener('pause', wake);
+      on('playing', hideSoon);
+      on('pause', wake);
       ba.querySelector('.biz-ba-toggle').addEventListener('click', playPause);
       ba.querySelector('.biz-ba-full').addEventListener('click', function () {
         if (ba.classList.contains('is-full')) {
@@ -1159,37 +1300,6 @@
       document.addEventListener('fullscreenchange', fullChanged);
       document.addEventListener('webkitfullscreenchange', fullChanged);
 
-      // Get ready before the visitor presses, so play starts at once. Only ONE player does this at a time (see readyNext).
-      // The sound of the version on screen comes first: it is small, and it tells how fast the line is, so the right video file is chosen.
-      var prepare = function () {
-        var net = navigator.connection;
-        if (prepared || (net && net.saveData)) return;
-        prepared = true;
-        audioContext();
-        ensureGains();
-        // The first player fetches its sound first: that download measures the line. Once the line is known, the others go
-        // straight to their picture, and their sound follows when the three pictures are ready.
-        (line.mbps ? Promise.resolve() : fetchPiece(0)).then(function () {
-          if (!prepared) return;     // meanwhile the visitor pressed another player
-          return pick().then(function () {
-            if (!prepared || !picked || wanted) return;
-            video.preload = 'auto';
-            video.load();
-            clearTimeout(headTimer);
-            headTimer = setTimeout(headIn, 9000);     // whatever happens, the next player is not kept waiting
-            // On a fast line the head is in within a blink: look often, so the fetching stops at a few seconds and not at fifteen
-            var look = setInterval(function () {
-              headCheck();
-              if (headReady || !prepared || wanted) clearInterval(look);
-            }, 100);
-            // iPhones fetch nothing until a video has played. This one has no sound, so it may start by itself; it stops at once.
-            if (/iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-              var warm = video.play();
-              if (warm && warm.catch) warm.catch(function () {});
-            }
-          });
-        });
-      };
       if ('IntersectionObserver' in window) {
         // Reaching the player: one shake once it has settled on screen
         var away = true;
@@ -1201,7 +1311,7 @@
           // Only a video that was playing comes back by itself, never one he stopped with his own hand.
           if (e.intersectionRatio < 0.25 && wanted && !video.paused && !ba.classList.contains('is-full')) {
             leftPlaying = true;
-            video.pause();
+            stopIt();
           } else if (leftPlaying && inView) {
             leftPlaying = false;
             start();
@@ -1212,9 +1322,10 @@
       }
 
       whenActive(readyNext);
-      whenActive(wholeCover);
+      whenActive(function () { askLine().then(function () { if (line.a >= SLOW) wholeCover(); }); });     // after the line is measured; on a slow one only when a tab is pressed
 
-      ba._video = video;
+      Object.defineProperty(ba, '_video', { get: function () { return video; } });
+      ba._where = function () { return { intro: video === introEl, ready: !!introUrl, file: file, blob: mainEl.src.indexOf('blob:') === 0, a: +line.a.toFixed(1), b: +line.b.toFixed(1) }; };
       ba._state = function () { return { mode: mode, sources: sources.length, ctx: ctx && ctx.state, drift: sources.length ? Math.round((ctx.currentTime - began - video.currentTime) * 1000) : null, sfx: gains && gains.sfx ? Math.round(gains.sfx.gain.value * 100) / 100 : null, level: master ? Math.round(master.gain.value * 100) / 100 : null }; };
     });
   })();
