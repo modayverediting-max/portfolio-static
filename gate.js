@@ -61,11 +61,11 @@
     if (e.target.closest('a') && menu.classList.contains('open') && window.toggleMobileMenu) toggleMobileMenu();
   });
 
-  // The three numbers: each digit becomes a strip of digits that rolls to its place. It plays again every time the card comes
-  // back on screen, from above or from below. With reduced motion, or without this code, the plain numbers stay.
+  // The three numbers: each digit becomes a strip of digits that rolls to its place. The page's own scroll reveal (script.js)
+  // sets .revealed on the card every time it comes back on screen, from above or from below, and the digits roll again. With reduced motion, or without this code, the plain numbers stay.
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var bar = document.querySelector('.gate-stats');
-  if (bar && !calm && 'IntersectionObserver' in window) {
+  if (bar && !calm) {
     var strip = '';
     for (var s = 0; s < 20; s++) strip += '<i>' + (s % 10) + '</i>';
     [].forEach.call(bar.querySelectorAll('.gate-stat-n'), function (n) {
@@ -74,11 +74,6 @@
       n.innerHTML = '<span class="gate-sr">' + digits + tail + '</span><span aria-hidden="true">' + reels + '<span class="gate-tail">' + tail + '</span></span>';
     });
     bar.classList.add('has-odo');
-    new IntersectionObserver(function (list) {
-      var e = list[list.length - 1];
-      if (e.intersectionRatio >= 0.4) bar.classList.add('is-in');
-      else if (!e.isIntersecting) bar.classList.remove('is-in');
-    }, { threshold: [0, 0.4] }).observe(bar);
   }
 
   // The clips play only while they are on the screen; with reduced motion the still pictures stay
