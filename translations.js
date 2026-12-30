@@ -32,8 +32,7 @@ window.TRANSLATIONS_EN = {
   'hero.sell': '<strong>A viewer decides in the first seconds: stay or leave.</strong><br>More than 400 videos and 235 million views taught me how to keep them.',
   'hero.portfolio': 'See my work',
   'keep.alt': 'An illustration: how a video is built so the viewer stays',
-  'keep.a': 'Ordinary editing',
-  'keep.b': 'Editing that keeps the viewer',
+  'keep.b': 'Editing that grips viewers and keeps them watching',
   'keep.s1_t': 'Hook',
   'keep.s1_d': 'I open with the strongest moment, so the viewer is amazed before thinking of leaving.',
   'keep.s2_t': 'Intro',
@@ -115,6 +114,7 @@ window.TRANSLATIONS_EN = {
 
   'ads.title': 'Ad videos',
   'ads.sub': 'Ads I made for companies and projects',
+  'ads.re_title': 'Real estate videos',
   'ads.v1': 'Ad video for Yango Play',
   'ads.v2_alt': 'Educational course',
   'ads.v2': 'A trading course with professional editing',

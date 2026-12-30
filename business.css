@@ -355,115 +355,6 @@ section.biz-seam-sec, section.biz-seam-sec + section, section.biz-ben-sec + sect
 section.biz-ba-sec { padding: 4px 0 64px; }
 @media (min-width: 768px) { section.biz-ba-sec { padding-bottom: 76px; } }
 .biz-ba-sec .section-title { margin-bottom: 8px; }
-.biz-ba-sub { text-align: center; color: #2E4A6B; font-size: clamp(14px, 3.7vw, 16.5px); line-height: 1.7; margin: 0 0 22px; }
-[data-theme="dark"] .biz-ba-sub { color: var(--d-soft); }
-.biz-ba-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 800px; margin: 0 auto; }
-@media (min-width: 768px) { .biz-ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
-/* Three players (2026-11-25, the villa tour added): side by side on wide screens; on tablets the third sits centred under the two */
-@media (min-width: 768px) and (max-width: 1099px) { .biz-ba-grid.has-3 > .biz-ba:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 14px); } }
-@media (min-width: 1100px) { .biz-ba-grid.has-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; } }
-/* Four players (2026-11-27, the off-plan tower added): two by two on tablets and computers (the default two columns), a little wider on big screens */
-@media (min-width: 1100px) { .biz-ba-grid.has-4 { max-width: 880px; } }
-/* Five players (2026-12-07): the fifth centred under the two pairs */
-@media (min-width: 768px) { .biz-ba-grid.has-5 > .biz-ba:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 14px); } }
-.biz-ba-tabs { position: relative; z-index: 3; display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .72); box-shadow: 0 6px 20px rgba(30, 80, 160, .14); }
-[data-theme="dark"] .biz-ba-tabs { background: rgba(255, 255, 255, .08); box-shadow: none; }
-.biz-ba-tab { min-width: 78px; padding: 9px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--brand1); font: inherit; font-size: 15.5px; font-weight: 700; line-height: 1.4; cursor: pointer; position: relative; z-index: 1; transition: color .25s ease, transform .15s ease; }
-.biz-ba-tab:active { transform: scale(.94); }
-/* The «Sound Design» mark over the picture while that version is on: the look of the «After» mark, with sound bars that move while it plays */
-.biz-ba-sfxmark { position: absolute; top: 4.5%; left: 50%; z-index: 2; display: flex; align-items: center; gap: 9px; padding: 5px 16px 6px; border: 1px solid rgba(160, 200, 255, .45); border-radius: 999px; background: rgba(8, 18, 52, .78); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; font-style: italic; font-weight: 700; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -8px); transition: opacity .3s ease, transform .3s ease; }
-.biz-ba.is-sfx .biz-ba-sfxmark { opacity: 1; transform: translate(-50%, 0); }
-.biz-ba.is-full .biz-ba-sfxmark { top: 78px; font-size: 19px; }
-.biz-ba.is-full.is-clean .biz-ba-sfxmark { top: 4.5%; }
-.biz-ba-eq { display: flex; align-items: center; gap: 2.5px; height: 14px; }
-.biz-ba-eq i { width: 3px; height: 100%; border-radius: 2px; background: #6FB6FF; transform: scaleY(.3); }
-.biz-ba.is-sfx.is-playing .biz-ba-eq i { animation: biz-ba-eq .9s ease-in-out infinite; }
-.biz-ba-eq i:nth-child(2) { animation-delay: -.6s !important; }
-.biz-ba-eq i:nth-child(3) { animation-delay: -.25s !important; }
-.biz-ba-eq i:nth-child(4) { animation-delay: -.75s !important; }
-@keyframes biz-ba-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .biz-ba.is-sfx.is-playing .biz-ba-eq i { animation: none; transform: scaleY(.7); } }
-/* Four buttons (2026-12-01, «ساوند ديزاين» added): tighter, so the row still fits above a phone-wide player */
-.biz-ba.has-sfx .biz-ba-tab { min-width: 0; padding: 9px 13px; font-size: 14.5px; white-space: nowrap; }
-@media (max-width: 400px) { .biz-ba.has-sfx .biz-ba-tab { padding: 8px 9px; font-size: 13px; } }
-/* The blue shape slides to the pressed button */
-.biz-ba-pill { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: #3D7EE0; box-shadow: 0 4px 14px rgba(61, 126, 224, .45); }
-.biz-ba-pill.is-ready { transition: transform .38s cubic-bezier(.34, 1.4, .5, 1), width .3s ease; }
-[data-theme="dark"] .biz-ba-tab { color: #8EC5FF; }
-.biz-ba-tab.is-on, [data-theme="dark"] .biz-ba-tab.is-on { color: #fff; }
-.biz-ba-tab:focus-visible { outline: 2px solid #3D7EE0; outline-offset: 2px; }
-
-/* The video is three frames wide; the frame shows one third of it, so a button only moves the picture */
-/* 2026-12-01, «واجهة الشاشة عم تكبر وتصغر»: in vh the frame grew and shrank each time the phone browser's bars hid or came back while he
-   scrolled. svh was not enough: in Instagram's own browser the page itself gets taller when its bars fold, so every screen-height unit
-   moves. business.js measures the screen height once and gives it here as --ba-vh (1% of it, in px); it changes only when the width does. */
-.biz-ba-frame { --ba-h: min(72vh, 640px); --ba-h: min(calc(var(--ba-vh, 1vh) * 72), 640px); position: relative; direction: ltr; margin: 0 auto; overflow: hidden; border-radius: 18px; background: #0A1830; box-shadow: 0 0 0 1px rgba(255, 255, 255, .85), 0 0 0 8px rgba(255, 255, 255, .28), 0 0 0 9px rgba(255, 255, 255, .6), 0 18px 44px rgba(20, 60, 130, .3); width: min(calc(100% - 18px), calc(var(--ba-h) * .5625)); aspect-ratio: 9 / 16; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-/* The blur on a switch runs on this frame-sized layer, not on the whole three-frame-wide video, so it stays smooth */
-.biz-ba-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
-.biz-ba-video { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; object-fit: fill; transform: translateX(-66.6667%); z-index: 1; }
-/* Two pictures in one place (the first seconds, and the full file): the one waiting stays underneath */
-.biz-ba-video.is-behind { z-index: 0; }
-.biz-ba-play { position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgba(255, 255, 255, .94); box-shadow: 0 8px 24px rgba(10, 24, 48, .35); pointer-events: none; transition: opacity .2s ease; }
-.biz-ba-play::after { content: ''; position: absolute; top: 50%; left: 50%; margin: -12px 0 0 -7px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #3D7EE0; }
-.biz-ba.is-playing .biz-ba-play { opacity: 0; }
-.biz-ba.is-loading .biz-ba-play { opacity: 1; background: rgba(10, 24, 48, .5); }
-.biz-ba.is-loading .biz-ba-play::after { top: 12px; left: 12px; width: 44px; height: 44px; margin: 0; box-sizing: border-box; border-style: solid; border-width: 4px; border-color: rgba(255, 255, 255, .3); border-top-color: #fff; border-radius: 50%; animation: bizBaSpin .75s linear infinite; }
-@keyframes bizBaSpin { to { transform: rotate(360deg); } }
-/* A picture of the same three-wide layout, shown until the first play */
-.biz-ba-cover { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; object-fit: fill; transform: translateX(-66.6667%); pointer-events: none; z-index: 2; }
-.biz-ba-cover.is-lite { width: 100%; transform: none !important; background-size: 300% 100% !important; background-position: 100% 0; }
-.biz-ba.is-started .biz-ba-cover { display: none; }
-.biz-ba-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 26px 12px 10px; background: linear-gradient(180deg, transparent, rgba(10, 24, 48, .62)); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-.biz-ba.is-started .biz-ba-bar { opacity: 1; pointer-events: auto; }
-.biz-ba-seek, .biz-ba-vol { -webkit-appearance: none; appearance: none; margin: 0; padding: 0; background: transparent; cursor: pointer; --p: 0%; --b: 0%; touch-action: pan-y; }
-.biz-ba-seek { flex: 0 0 100%; order: -1; min-width: 0; height: 22px; }
-.biz-ba-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #4C9BFF var(--p), rgba(255, 255, 255, .55) var(--p), rgba(255, 255, 255, .55) var(--b), rgba(255, 255, 255, .26) var(--b)); }
-.biz-ba-seek::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #4C9BFF var(--p), rgba(255, 255, 255, .55) var(--p), rgba(255, 255, 255, .55) var(--b), rgba(255, 255, 255, .26) var(--b)); }
-.biz-ba-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(10, 24, 48, .55); transition: transform .12s ease; }
-.biz-ba-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(10, 24, 48, .55); transition: transform .12s ease; }
-.biz-ba-seek:hover::-webkit-slider-thumb, .biz-ba.is-scrub .biz-ba-seek::-webkit-slider-thumb { transform: scale(1.3); }
-.biz-ba-seek:hover::-moz-range-thumb, .biz-ba.is-scrub .biz-ba-seek::-moz-range-thumb { transform: scale(1.3); }
-.biz-ba-vol::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, #fff var(--p), rgba(255, 255, 255, .3) var(--p)); }
-.biz-ba-vol::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, #fff var(--p), rgba(255, 255, 255, .3) var(--p)); }
-.biz-ba-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4px; border: 0; border-radius: 50%; background: #fff; }
-.biz-ba-vol::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #fff; }
-.biz-ba-tip { position: absolute; bottom: 74px; left: 50%; padding: 3px 9px; border-radius: 8px; background: #fff; color: #0A1830; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transform: translateX(-50%); transition: opacity .12s ease; }
-.biz-ba.is-scrub .biz-ba-tip { opacity: 1; }
-.biz-ba-time { margin-right: auto; color: #fff; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
-
-.biz-ba-icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
-.biz-ba-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.biz-ba-speaker { fill: currentColor; stroke: none; }
-.biz-ba-cross, .biz-ba-shrink, .biz-ba-is-pause { display: none; }
-.biz-ba-toggle svg path { fill: currentColor; stroke: none; }
-.biz-ba.is-playing .biz-ba-is-play { display: none; }
-.biz-ba.is-playing .biz-ba-is-pause { display: inline; }
-.biz-ba-mute.is-off .biz-ba-waves { display: none; }
-.biz-ba-mute.is-off .biz-ba-cross { display: inline; }
-.biz-ba-vol { flex: none; width: 60px; height: 22px; --p: 100%; }
-.biz-ba-bar { flex-wrap: wrap; gap: 2px 7px; }
-/* The name of the version, shown for a moment on every switch */
-.biz-ba-flash { position: absolute; top: 50%; left: 50%; padding: 7px 24px; border-radius: 999px; background: rgba(10, 24, 48, .68); color: #fff; font-size: 21px; font-weight: 800; line-height: 1.5; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); }
-
-/* Enlarged: the buttons stay on screen, big and clear, on any phone or computer */
-html.biz-ba-lock, html.biz-ba-lock body { overflow: hidden; }
-.biz-ba.is-full .biz-ba-tab { min-width: 96px; padding: 11px 22px; color: #fff; font-size: 18px; }
-.biz-ba.is-full { position: fixed; inset: 0; z-index: 100000; padding: 0; background: #000; opacity: 1; transform: none; filter: none; }
-.biz-ba.is-full .biz-ba-frame { --ba-h: 100vh; --ba-h: 100dvh; width: min(100%, calc(var(--ba-h) * .5625)); position: absolute; top: 50%; left: 50%; margin: 0; border-radius: 0; box-shadow: none; transform: translate(-50%, -50%); }
-.biz-ba.is-full .biz-ba-tabs { position: absolute; top: 14px; left: 50%; z-index: 3; margin: 0; background: rgba(10, 24, 48, .66); box-shadow: 0 6px 22px rgba(0, 0, 0, .4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transform: translateX(-50%); transition: opacity .25s ease; }
-.biz-ba.is-full .biz-ba-bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-/* Nothing on screen but the video; a tap brings the buttons back */
-.biz-ba.is-full.is-clean { cursor: none; }
-.biz-ba.is-full.is-clean .biz-ba-frame { cursor: none; }
-.biz-ba.is-full.is-clean .biz-ba-tabs, .biz-ba.is-full.is-clean .biz-ba-bar { opacity: 0; pointer-events: none; }
-html.biz-ba-lock #bizSticky { display: none !important; }
-.biz-ba.is-full .biz-ba-vol { width: 96px; }
-.biz-ba.is-full .biz-ba-grow { display: none; }
-.biz-ba.is-full .biz-ba-shrink { display: inline; }
-
-
-[data-theme="dark"] .biz-ba-frame { box-shadow: 0 0 0 1px rgba(255, 255, 255, .4), 0 0 0 8px rgba(255, 255, 255, .08), 0 0 0 9px rgba(142, 197, 255, .4), 0 18px 44px rgba(0, 0, 0, .5); }
-[data-theme="dark"] .biz-ba.is-full .biz-ba-frame, .biz-ba.is-full .biz-ba-frame { box-shadow: none; }
 
 /* ---------- Plain sections ---------- */
 .biz-plain { background: #fff; }
@@ -843,12 +734,7 @@ html .biz-change-sec .hero-buttons a.biz-btn-work:hover { background: linear-gra
 .biz-me strong { display: block; color: #fff; font-size: 17px; font-weight: 800; line-height: 1.35; }
 .biz-me small { display: block; color: rgba(255, 255, 255, .86); font-size: 13.5px; line-height: 1.55; }
 
-html[dir="rtl"] .biz-ba-flash { direction: rtl; }
 
-/* A tap plays or pauses: the sign shows for a moment, then the big play button comes back if paused */
-.biz-ba-pulse { position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: rgba(10, 24, 48, .55); color: #fff; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); }
-.biz-ba-pulse svg { width: 34px; height: 34px; fill: currentColor; }
-.biz-ba.is-started:not(.is-playing):not(.is-loading) .biz-ba-play { transition-delay: .55s; }
 
 /* His photo: a turning ring of the brand blues and a "typing" bubble, he is the one who turns the message into video */
 .biz-me .biz-me-pic { position: relative; flex: none; width: 62px; height: 62px; }
