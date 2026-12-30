@@ -18,6 +18,8 @@ window.TRANSLATIONS_EN = {
   'nav.portfolio': 'Portfolio',
   'nav.contact': 'Contact me',
   'nav.contract': 'Contract Maker',
+  'nav.youtubers': 'YouTubers',
+  'nav.business': 'Business owners',
 
   'footer.home': 'Home',
   'footer.contact': 'Contact',
