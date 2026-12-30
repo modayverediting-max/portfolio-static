@@ -61,8 +61,28 @@
     if (e.target.closest('a') && menu.classList.contains('open') && window.toggleMobileMenu) toggleMobileMenu();
   });
 
+  // The three numbers: each digit becomes a strip of digits that rolls to its place. It plays again every time the card comes
+  // back on screen, from above or from below. With reduced motion, or without this code, the plain numbers stay.
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.querySelector('.gate-stats');
+  if (bar && !calm && 'IntersectionObserver' in window) {
+    var strip = '';
+    for (var s = 0; s < 20; s++) strip += '<i>' + (s % 10) + '</i>';
+    [].forEach.call(bar.querySelectorAll('.gate-stat-n'), function (n) {
+      var digits = n.getAttribute('data-n'), tail = n.querySelector('.gate-tail').textContent, reels = '';
+      for (var i = 0; i < digits.length; i++) reels += '<span class="gate-digit"><span class="gate-reel" style="--d:' + digits.charAt(i) + ';--i:' + i + '">' + strip + '</span></span>';
+      n.innerHTML = '<span class="gate-sr">' + digits + tail + '</span><span aria-hidden="true">' + reels + '<span class="gate-tail">' + tail + '</span></span>';
+    });
+    bar.classList.add('has-odo');
+    new IntersectionObserver(function (list) {
+      var e = list[list.length - 1];
+      if (e.intersectionRatio >= 0.4) bar.classList.add('is-in');
+      else if (!e.isIntersecting) bar.classList.remove('is-in');
+    }, { threshold: [0, 0.4] }).observe(bar);
+  }
+
   // The clips play only while they are on the screen; with reduced motion the still pictures stay
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (calm) return;
   if (!('IntersectionObserver' in window)) return;
   var seen = new IntersectionObserver(function (list) {
     list.forEach(function (e) {
