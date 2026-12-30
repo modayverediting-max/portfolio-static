@@ -409,6 +409,7 @@ section.biz-ba-sec { padding: 4px 0 64px; }
 @keyframes bizBaSpin { to { transform: rotate(360deg); } }
 /* A picture of the same three-wide layout, shown until the first play */
 .biz-ba-cover { position: absolute; top: 0; left: 0; width: 300%; max-width: none; height: 100%; object-fit: fill; transform: translateX(-66.6667%); pointer-events: none; }
+.biz-ba-cover.is-lite { width: 100%; transform: none !important; background-size: 300% 100% !important; background-position: 100% 0; }
 .biz-ba.is-started .biz-ba-cover { display: none; }
 .biz-ba-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 26px 12px 10px; background: linear-gradient(180deg, transparent, rgba(10, 24, 48, .62)); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .biz-ba.is-started .biz-ba-bar { opacity: 1; pointer-events: auto; }

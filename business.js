@@ -592,12 +592,29 @@
       cover.fetchPriority = 'high';
       cover.decoding = 'async';
       if (TINY[set]) { cover.style.backgroundImage = 'url(data:image/webp;base64,' + TINY[set] + ')'; cover.style.backgroundSize = '100% 100%'; }
-      cover.src = base + '.webp' + V;
+      // 2026-12-30, his words: «ظهورهم في الهاتف يتأخر لين 15 ثانية أو 30 ثانية حتى يظهروا للشخص لما يدخل للموقع». The picture of a
+      // player held all three versions side by side (1620 px, up to 174 KB) though only one of them shows before play. Now the first
+      // picture is that one version alone (<set>-c.webp, 14 to 35 KB); the wide one comes afterwards, or at the first press of a tab.
+      var lite = true;
+      cover.classList.add('is-lite');
+      cover.src = base + '-c.webp' + V;
+      var wholeCover = function () {
+        if (!lite) return;
+        lite = false;
+        var whole = new Image();
+        // Decoded first, so the swap happens inside one frame and the picture never jumps
+        var put = function () { cover.decoding = 'sync'; cover.src = whole.src; cover.classList.remove('is-lite'); };
+        whole.onload = function () { if (whole.decode) whole.decode().then(put, put); else put(); };
+        whole.onerror = put;
+        whole.src = base + '.webp' + V;
+      };
+      cover.addEventListener('error', wholeCover);     // the light picture is missing: the wide one, as before
       coversIn.push(new Promise(function (done) {
         if (cover.complete && cover.naturalWidth) return done();
         cover.addEventListener('load', done);
         cover.addEventListener('error', done);
-        setTimeout(done, 4000);
+        // Sound and video never start before the pictures on a slow line: they took the line from them
+        setTimeout(done, 15000);
       }));
 
       // Full quality where the device AND the line can take it, then the light file, then the small one that starts at once on a slow line
@@ -982,6 +999,7 @@
           ba.classList.toggle('is-sfx', mode === 'sfx');
           video.style.transform ='translateX(-' + (PANE[mode] * 100 / 3).toFixed(4) + '%)';
           cover.style.transform = video.style.transform;
+          wholeCover();
           if (!calm && stage.animate) {
             stage.animate([{ filter: 'blur(16px) brightness(1.3)' }, { filter: 'blur(0) brightness(1)' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
             flash.textContent = tab.textContent;
@@ -1194,6 +1212,7 @@
       }
 
       whenActive(readyNext);
+      whenActive(wholeCover);
 
       ba._video = video;
       ba._state = function () { return { mode: mode, sources: sources.length, ctx: ctx && ctx.state, drift: sources.length ? Math.round((ctx.currentTime - began - video.currentTime) * 1000) : null, sfx: gains && gains.sfx ? Math.round(gains.sfx.gain.value * 100) / 100 : null, level: master ? Math.round(master.gain.value * 100) / 100 : null }; };
