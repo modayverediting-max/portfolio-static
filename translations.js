@@ -29,7 +29,7 @@ window.TRANSLATIONS_EN = {
 
   'hero.badge': 'For YouTube creators',
   'hero.title': 'How many viewers left your video before its best moment?',
-  'hero.sell': 'More than 400 videos and 235 million views taught me how to keep them.',
+  'hero.sell': 'More than 400 videos and 235 million views<br class="home-br"> taught me how to keep them.',
   'hero.portfolio': 'See my work',
   'keep.alt': 'An illustration: how a video is built so the viewer stays',
   'keep.a': 'Editing that bores viewers, so they leave',

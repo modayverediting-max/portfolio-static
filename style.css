@@ -2843,3 +2843,11 @@ html:not([data-theme="dark"]) .home-cta .cta-subtext { color: #2E4A6B; }
   .home-fix .service-badge { display: none; }
   .home-fix .home-fix-say { margin-bottom: 18px; }
 }
+
+/* The words of the first phone screen, in order (Khaled 2026-12-30: «تخلي الكتابة منظمة هنا في الهاتف… بشكلها أنيق»):
+   the question in two even lines cut at its meaning, the proof in two lines, and the two keys of the drawing starting from one edge */
+@media (max-width: 639.98px) {
+  .home-page:not(.gate-page):not(.business-page) .home-hero .hero-title { margin-bottom: 20px; font-size: clamp(19px, 6.3vw, 38px); line-height: 1.6; }
+  .home-page:not(.gate-page):not(.business-page) .home-hero .home-sell { margin-bottom: 36px; font-size: clamp(13.5px, 4vw, 19px); line-height: 1.9; }
+  .home-keep-legend { display: grid; justify-content: center; justify-items: start; }
+}
