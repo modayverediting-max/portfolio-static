@@ -240,6 +240,8 @@
 @media (min-width: 900px) {
   .gate-about { padding-bottom: 96px; }
   .gate-panel { padding: 64px; border-radius: 36px; }
+  /* His mark on the picture, 2026-12-30: the title sits over the middle of the paragraph, not of the whole panel */
+  .gate-panel > .gate-h2 { width: calc((100% - 72px) * 7 / 12); }
   .gate-about-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: start; margin-top: 40px; }
   .gate-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 52px; padding-top: 44px; }
 }

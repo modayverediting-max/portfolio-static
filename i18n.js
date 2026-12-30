@@ -22,12 +22,12 @@ function getSavedLang() {
 }
 
 // Keeps the address bar shareable (no reload, no extra history entry):
-// the YouTubers' home page is modayver.com/en in English and modayver.com/youtubers in Arabic;
+// the YouTubers' home page is modayver.com/en in English and modayver.com/youtube in Arabic;
 // other pages add ?lang=en in English and keep the clean address in Arabic.
 // Since 2026-12-01 modayver.com itself is the real-estate page, so «/» is one of those other pages.
 function isHomePage() {
   var path = window.location.pathname;
-  return /\/(youtubers|en|home)(\.html)?$/.test(path);
+  return /\/(youtube|youtubers|en|home)(\.html)?$/.test(path);
 }
 
 function syncLangUrl(lang) {
@@ -37,7 +37,7 @@ function syncLangUrl(lang) {
     if (isHomePage()) {
       // On the live site GitHub Pages serves en.html at /en; locally use the file name
       var live = /(^|\.)modayver\.com$/.test(url.hostname);
-      var home = lang === 'en' ? (live ? '/en' : 'en.html') : (live ? '/youtubers' : 'youtubers.html');
+      var home = lang === 'en' ? (live ? '/en' : 'en.html') : (live ? '/youtube' : 'youtube.html');
       url.pathname = new URL(home, url).pathname;
     } else if (lang === 'en') {
       url.searchParams.set('lang', 'en');
